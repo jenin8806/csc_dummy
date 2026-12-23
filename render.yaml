@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: csc-itnu
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci --omit=dev && npm ci --prefix frontend --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
