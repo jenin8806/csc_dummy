@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { pageTitles } from '../pages';
-import cscLogo from '../assets/CyberSecurity.png';
+import cscLogo from '../assets/optimized/logo.webp';
 
 export default function Navbar({ home, pages, onOpenModal }) {
   const [pastHero, setPastHero] = useState(false);
@@ -39,6 +39,33 @@ export default function Navbar({ home, pages, onOpenModal }) {
     };
   }, [home]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const background = document.querySelectorAll('main, footer, .scroll-rail, .quiz-launcher');
+    background.forEach(node => { node.inert = true; });
+    const motion = document.querySelector('main').getAnimations({ subtree: true })
+      .filter(animation => animation.playState === 'running' && animation.effect.getTiming().iterations === Infinity);
+    motion.forEach(animation => animation.pause());
+    const desktop = matchMedia('(min-width: 1025px)');
+    const close = () => setMobileOpen(false);
+    function escape(event) {
+      if (event.key === 'Escape') {
+        close();
+        document.querySelector('.mobile-menu-toggle')?.focus();
+      }
+    }
+    desktop.addEventListener('change', close);
+    document.addEventListener('keydown', escape);
+    return () => {
+      background.forEach(node => { node.inert = false; });
+      motion.forEach(animation => {
+        if (animation.playState === 'paused') animation.play();
+      });
+      desktop.removeEventListener('change', close);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [mobileOpen]);
+
   function goHome() {
     setMobileOpen(false);
     if (home) window.scrollTo({ top: 0 });
@@ -54,6 +81,8 @@ export default function Navbar({ home, pages, onOpenModal }) {
   </>;
 
   return (
+    <>
+    {mobileOpen && <div className="mobile-scrim" aria-hidden="true" onClick={() => setMobileOpen(false)} />}
     <header
       className={`navbar-wrapper ${scrolled ? 'scrolled' : ''}`}
       id="main-nav"
@@ -116,5 +145,6 @@ export default function Navbar({ home, pages, onOpenModal }) {
         </nav>
       )}
     </header>
+    </>
   );
 }

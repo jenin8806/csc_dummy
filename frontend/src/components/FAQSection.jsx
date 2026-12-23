@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import clubLogo from '../assets/CyberSecurity.png';
+import clubLogo from '../assets/optimized/logo.webp';
 import { Minus, Plus } from 'lucide-react';
 
 export default function FAQSection() {
@@ -48,7 +48,7 @@ export default function FAQSection() {
                 </button>
                 <div className="faq-answer-panel" id={`faq-answer-${idx}`} hidden={!isActive}>
                   <div className="faq-answer-inner">
-                    <img src={clubLogo} width="34" height="34" alt="CSC" loading="lazy" />
+                    <img src={clubLogo} width="34" height="34" alt="CSC" loading="eager" />
                     <p>{faq.a}</p>
                   </div>
                 </div>

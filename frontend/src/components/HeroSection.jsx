@@ -118,7 +118,11 @@ export default function HeroSection({ onOpenModal }) {
 
       split.fromTo(artwork,
         { scale: 0.45, rotation: -25, autoAlpha: 0 },
-        { scale: 1, rotation: 0, autoAlpha: 1, duration: 0.36, ease: 'power2.out' },
+        {
+          scale: 1, rotation: 0, autoAlpha: 1, duration: 0.36, ease: 'power2.out',
+          onStart: () => artwork.dispatchEvent(new Event('ribbon-show')),
+          onReverseComplete: () => artwork.dispatchEvent(new Event('ribbon-hide'))
+        },
         0.12
       );
       return enableHoverRipple(section.querySelector('.hero-scene'));

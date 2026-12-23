@@ -16,8 +16,18 @@ export default function InfiniteGallery({ photos, open, paused }) {
 
   useEffect(() => {
     const scene = field.current;
+    const main = scene.closest('main');
+    const menu = new MutationObserver(sync);
+    menu.observe(main, { attributes: true, attributeFilter: ['inert'] });
     const tiles = Array.from(scene.children);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let width = 0, height = 0, count = paths.length;
+    const size = new ResizeObserver(([entry]) => {
+      width = entry.contentRect.width / 100;
+      height = entry.contentRect.height / 100;
+      count = width <= 7 ? 7 : paths.length;
+    });
+    size.observe(scene);
     let frame, last, visible = false;
     let x = 0, y = 0, aimX = 0, aimY = 0;
     let scrollPosition = window.scrollY / 140;
@@ -41,15 +51,15 @@ export default function InfiniteGallery({ photos, open, paused }) {
       const position = distance.current + scrollPosition;
       for (let i = 0; i < tiles.length; i++) {
         const tile = tiles[i];
-        const age = ((position + paths.length - 1 - i) % tiles.length + tiles.length) % tiles.length;
-        const hidden = age >= paths.length;
+        const age = ((position + count - 1 - i) % tiles.length + tiles.length) % tiles.length;
+        const hidden = age >= count;
         if (tile.hidden !== hidden) tile.hidden = hidden;
         if (hidden) continue;
-        const t = age / paths.length;
+        const t = age / count;
         const [left, top] = paths[i % paths.length];
         const alpha = Math.min(1, t * 6, (1 - t) * 8);
         const z = -1320 + t * 1850;
-        tile.style.transform = 'translate3d(' + (left + x) + 'cqw,' + (top + y) + 'cqh,' + z + 'px)';
+        tile.style.transform = 'translate3d(' + (left + x) * width + 'px,' + (top + y) * height + 'px,' + z + 'px)';
         tile.style.zIndex = Math.floor(age) + 1;
         tile.style.opacity = alpha;
         tile.style.pointerEvents = alpha < .2 ? 'none' : 'auto';
@@ -62,7 +72,7 @@ export default function InfiniteGallery({ photos, open, paused }) {
       last = 0;
       if (reduced.matches) {
         tiles.forEach(tile => { tile.hidden = false; tile.removeAttribute('style'); });
-      } else if (!paused && visible && !document.hidden) {
+      } else if (!paused && !main.inert && visible && !document.hidden) {
         frame = requestAnimationFrame(draw);
       }
     }
@@ -91,6 +101,8 @@ export default function InfiniteGallery({ photos, open, paused }) {
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', sync);
     return () => {
+      menu.disconnect();
+      size.disconnect();
       observer.disconnect();
       cancelAnimationFrame(frame);
       scene.removeEventListener('pointermove', pointer);
@@ -113,7 +125,7 @@ export default function InfiniteGallery({ photos, open, paused }) {
       {photos.map(([src, title], i) => (
         <button type="button" key={src} tabIndex={-1} aria-label={title}
           onClick={e => { if (!moved.current || !e.detail) open(i); }}>
-          <img draggable={false} decoding="async" src={src.replace('.webp', '-sm.webp')} alt="" />
+          <img fetchpriority={i < 7 ? "auto" : "low"} draggable={false} decoding="async" src={src.replace('.webp', '-sm.webp')} alt="" />
         </button>
       ))}
     </div>

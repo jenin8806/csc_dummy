@@ -2,27 +2,27 @@ import React, { useEffect, useRef, useState } from 'react';
 import { GalleryHorizontal, LayoutGrid } from 'lucide-react';
 import './TeamGallery.css';
 
-import dhruvPadhiyarImg from '../assets/team/dhruv-padhiyar.jpg';
-import dhruvMatariyaImg from '../assets/team/dhruv-matariya.jpg';
-import misariLakhaniImg from '../assets/team/misari-lakhani.jpg';
-import hiyaVashiImg from '../assets/team/hiya-vashi.jpg';
-import ishanWadhwaImg from '../assets/team/ishan-wadhwa.jpg';
-import hrushirajPatelImg from '../assets/team/hrushiraj-patel.jpg';
-import manthanBhattImg from '../assets/team/manthan-bhatt.jpg';
-import kashyapVadherImg from '../assets/team/kashyap-vadher.jpg';
-import jiyaPatelImg from '../assets/team/jiya-patel.jpg';
-import jeninPatelImg from '../assets/team/jenin-patel.jpg';
-import jenshiGolImg from '../assets/team/jenshi-gol.jpg';
-import mahiShahImg from '../assets/team/mahi-shah.jpg';
-import krishaMalikImg from '../assets/team/krisha-malik.jpg';
-import richaPatelImg from '../assets/team/richa-patel.jpg';
-import krishaPopatImg from '../assets/team/krisha-popat.jpg';
+import dhruvPadhiyarImg from '../assets/optimized/dhruv-padhiyar.webp';
+import dhruvMatariyaImg from '../assets/optimized/dhruv-matariya.webp';
+import misariLakhaniImg from '../assets/optimized/misari-lakhani.webp';
+import hiyaVashiImg from '../assets/optimized/hiya-vashi.webp';
+import ishanWadhwaImg from '../assets/optimized/ishan-wadhwa.webp';
+import hrushirajPatelImg from '../assets/optimized/hrushiraj-patel.webp';
+import manthanBhattImg from '../assets/optimized/manthan-bhatt.webp';
+import kashyapVadherImg from '../assets/optimized/kashyap-vadher.webp';
+import jiyaPatelImg from '../assets/optimized/jiya-patel.webp';
+import jeninPatelImg from '../assets/optimized/jenin-patel.webp';
+import jenshiGolImg from '../assets/optimized/jenshi-gol.webp';
+import mahiShahImg from '../assets/optimized/mahi-shah.webp';
+import krishaMalikImg from '../assets/optimized/krisha-malik.webp';
+import richaPatelImg from '../assets/optimized/richa-patel.webp';
+import krishaPopatImg from '../assets/optimized/krisha-popat.webp';
 
 function MemberCard({ member }) {
   return (
     <div className="team-arch-card">
       <div className="team-arch-frame">
-        <img src={member.image} alt="" className="team-arch-img" loading="lazy" decoding="async" draggable={false} />
+        <img src={member.image} alt="" className="team-arch-img" loading="eager" decoding="async" draggable={false} />
       </div>
       <div className="team-card-info">
         <h3 className="team-member-name">{member.name}</h3>

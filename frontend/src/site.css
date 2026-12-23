@@ -762,3 +762,85 @@ main > :is(#club-overview, #what-we-do, #about, #events, #team, #achievements, #
   .hero-actions .cyber-btn { padding-inline: 8px; font-size: 10px; }
   .events-tab-btn { font-size: 11px; }
 }
+
+/* Keep the past events balanced across both rows. */
+@media (min-width: 761px) {
+  .events-cards-grid:has(.past-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .past-card .card-image-wrap { height: auto; aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 1024px) {
+  .navbar-wrapper.scrolled { padding: 0; }
+  .navbar-wrapper .brand-meta-line { display: none; }
+  .mobile-menu-toggle { width: 44px; height: 44px; align-items: center; justify-content: center; }
+  html:has(.mobile-scrim), body:has(.mobile-scrim) { overflow: hidden; overscroll-behavior: none; }
+  .mobile-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 101;
+    background: rgba(5, 37, 98, .68);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    touch-action: none;
+  }
+  .mobile-scrim + .navbar-wrapper { z-index: 102; background: rgba(6, 16, 38, .85); }
+  .mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 20px 20px;
+    border: 1px solid #9bcaff38;
+    background: linear-gradient(150deg, #112d55ed, #081329ed);
+    box-shadow: 0 20px 50px #01081755;
+    overscroll-behavior: contain;
+  }
+  .mobile-drawer .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    color: #eff6ff;
+    border-bottom: 1px solid #b4d4ff20;
+    font-size: 14px;
+  }
+  .mobile-drawer .nav-link.active { color: var(--accent-primary); }
+  .mobile-drawer .cyber-btn { min-height: 46px; }
+  .cyber-footer { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .footer-brand-col { grid-column: 1 / -1; }
+  .footer-grid-three-col { gap: 24px; margin-bottom: 24px; }
+  .footer-social-icon-btn { width: 44px; height: 44px; }
+  .stars-canvas { animation: none; }
+  .club-shine { filter: none; }
+  .footer-brand-sub { font: 500 12px/1.5 var(--font-ui); }
+}
+
+@media (max-width: 760px) {
+  .navbar-wrapper .nav-container, .footer-container, .section-container { padding-inline: 20px; }
+  .navbar-wrapper .brand-logo-img { width: 40px; height: 40px; }
+  .mobile-menu-toggle { margin-right: -8px; }
+  .events-cards-grid { grid-template-columns: minmax(0, 1fr); }
+  .events-tabs-wrapper, .events-tabs-container { width: 100%; }
+  .events-tab-btn { flex: 1; min-height: 44px; }
+  .past-card .card-image-wrap { height: auto; aspect-ratio: 16 / 9; }
+  .event-photo-card .card-content-wrap { padding: 20px; }
+  .section-title, .get-in-touch-fullscreen-title { text-wrap: balance; }
+  .hero-foot .hero-description, .club-goal p, .card-event-description { text-wrap: pretty; }
+  .hero-foot .hero-actions { width: 100%; }
+  .hero-foot .hero-actions .cyber-btn { flex: 1; padding-inline: 4px; gap: 5px; }
+  .get-in-touch-button-group { width: min(100%, 340px); margin-inline: auto; }
+  .get-in-touch-button-group > * { width: 100%; }
+  .achievement-spotlight-grid.is-visible .achievement-photo-frame,
+  .activity-photo.is-visible, .team-cards-grid .team-arch-frame { animation-name: enter-section; }
+  .gallery-space img { box-shadow: none; }
+}
+
+@media (max-width: 640px) {
+  .cyber-footer { padding-top: 36px; }
+  .footer-grid-three-col { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .footer-brand-desc { margin: 0; font-size: 13px; }
+  .footer-links-col, .footer-connect-col { border-top: 1px solid var(--border-subtle); padding-top: 20px; }
+  .footer-col-title { margin-bottom: 8px; }
+  .footer-nav-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .footer-nav-list a, .footer-email-link { display: flex; align-items: center; min-height: 44px; }
+  .footer-email-link-row { margin-bottom: 10px; }
+  .footer-bottom-bar { color: #99aabd; }
+}

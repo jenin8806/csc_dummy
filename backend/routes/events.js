@@ -42,34 +42,13 @@ router.post('/rsvp', async (req, res) => {
 router.get('/', (req, res) => {
   const events = [
     {
-      id: 'nirma-ctf-2026',
-      title: 'NirmaCTF 2026: 24-Hour International WarGame',
-      category: 'CTF COMPETITION',
-      status: 'REGISTRATION LIVE',
-      date: { month: 'OCT', day: '24', year: '2026' },
-      location: 'Online & Lab 304, ITNU',
-      time: '24 Hours Non-Stop',
-      description: 'The flagship collegiate Jeopardy-style CTF hosted by CSC ITNU. Over $2,500 in bounties, 1,000+ teams competing in Web, Crypto, Reverse, and Forensics tracks.'
-    },
-    {
-      id: 'zero-day-bootcamp',
-      title: 'Hands-On Zero-Day Hunting with Burp Suite Pro',
-      category: 'BOOTCAMP',
+      id: 'capture-the-flag-upcoming',
+      title: 'Capture The Flag (CTF)',
+      category: 'COMPETITION',
       status: 'UPCOMING',
-      date: { month: 'NOV', day: '08', year: '2026' },
-      location: 'Auditorium B, Nirma University',
-      time: '10:00 AM - 04:00 PM',
-      description: 'Live interactive masterclass on modern API bug hunting, business logic flaws, OAuth vulnerabilities, and submitting your first valid HackerOne bounty.'
-    },
-    {
-      id: 'red-fortress-ad',
-      title: 'Operation Red Fortress: Active Directory Attack Simulation',
-      category: 'RED TEAM DRILL',
-      status: 'UPCOMING',
-      date: { month: 'NOV', day: '28', year: '2026' },
-      location: 'Cybersecurity Cyber Range Lab',
-      time: '02:00 PM - 06:00 PM',
-      description: 'Step into a multi-forest AD enterprise environment. Practice Kerberoasting, AS-REP roasting, DCSync attacks, and privilege escalation in a controlled sandbox.'
+      date: null,
+      location: 'Online',
+      description: 'Solve challenges in web security, cryptography, reverse engineering, and digital forensics.'
     }
   ];
 

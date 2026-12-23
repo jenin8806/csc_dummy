@@ -21,11 +21,7 @@ function filamentPoint(step, thread) {
   };
 }
 
-const strands = Array.from({ length: THREADS }, (_, thread) =>
-  Array.from({ length: STEPS + 1 }, (_, step) => filamentPoint(step, thread))
-);
-
-function drawWeave(canvas, width) {
+function drawWeave(canvas, width, strands) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const pixels = Math.round(width * Math.min(window.devicePixelRatio || 1, 2));
@@ -69,12 +65,21 @@ export default function HeroRibbonCanvas() {
     const element = container.current;
     const canvas = element.querySelector('canvas');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const artwork = element.closest('.hero-artwork');
+    let shown = getComputedStyle(artwork).visibility !== 'hidden';
+    function show() { shown = true; sync(); }
+    function hide() { shown = false; sync(); }
+    artwork.addEventListener('ribbon-show', show);
+    artwork.addEventListener('ribbon-hide', hide);
     let visible = false;
+    const strands = Array.from({ length: THREADS }, (_, thread) =>
+      Array.from({ length: STEPS + 1 }, (_, step) => filamentPoint(step, thread))
+    );
     let animations = [];
     let width = 0;
 
     function sync() {
-      const running = visible && !motion.matches && !document.hidden;
+      const running = visible && shown && !motion.matches && !document.hidden;
       element.classList.toggle('running', running);
       for (const animation of animations) {
         if (running) animation.play();
@@ -86,14 +91,14 @@ export default function HeroRibbonCanvas() {
     const resize = new ResizeObserver(([entry]) => {
       width = entry.contentRect.width;
       if (!width) return;
-      drawWeave(canvas, width);
+      drawWeave(canvas, width, strands);
       animations.forEach(animation => animation.cancel());
       const lights = element.querySelectorAll('.ribbon-light');
       animations = Array.from(lights, (light, index) => {
         const strand = strands[2 + index * 13];
-        const path = strand.map(({ x, y }, step) => ({
+        const path = strand.filter((_, i) => i % 3 === 0).map(({ x, y }, step) => ({
           transform: 'translate3d(' + x * width / 7.8 + 'px,' + y * width / 7.8 + 'px,0)',
-          opacity: Math.max(0, Math.sin(6 * Math.PI * step / STEPS))
+          opacity: Math.max(0, Math.sin(6 * Math.PI * (step * 3) / STEPS))
         }));
         return light.animate(path, { duration: 11000, delay: -index * 2900, iterations: Infinity });
       });
@@ -123,6 +128,8 @@ export default function HeroRibbonCanvas() {
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
+      artwork.removeEventListener('ribbon-show', show);
+      artwork.removeEventListener('ribbon-hide', hide);
       resize.disconnect();
       observer.disconnect();
       animations.forEach(animation => animation.cancel());

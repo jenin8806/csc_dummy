@@ -16,6 +16,21 @@ const sequence = [
 ];
 const photos = sequence.map(id => ['/gallery/' + id + '.webp', series[id.split('-')[0]]]);
 
+function ViewerPhoto({ src, title }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let active = true;
+    const image = new Image();
+    image.src = src;
+    image.decode().then(() => {
+      if (active) setReady(true);
+    }).catch(() => { /* Keep the thumbnail if the full image is unavailable. */ });
+    return () => { active = false; };
+  }, [src]);
+
+  return <img src={ready ? src : src.replace('.webp', '-sm.webp')} alt={title} />;
+}
+
 export default function Gallery() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -46,7 +61,7 @@ export default function Gallery() {
         if (e.key === 'ArrowRight') shift(1);
       }} onClick={e => { if (e.target === viewer.current) viewer.current.close(); }}>
         <button type="button" className="gallery-close" aria-label="Close photo" onClick={() => viewer.current.close()}><X /></button>
-        <img src={photos[index][0]} alt={photos[index][1]} />
+        {paused && <ViewerPhoto key={index} src={photos[index][0]} title={photos[index][1]} />}
         <div className="gallery-caption">
           <button type="button" aria-label="Previous photo" onClick={() => shift(-1)}><ArrowLeft /></button>
           <span aria-live="polite">{photos[index][1]} · {index + 1} / {photos.length}</span>

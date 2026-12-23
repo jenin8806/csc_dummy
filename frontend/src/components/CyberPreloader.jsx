@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { SkipForward } from 'lucide-react';
-import cscLogo from '../assets/CyberSecurity.png';
+import cscLogo from '../assets/optimized/crest.webp';
 
 export default function CyberPreloader() {
   const loader = useRef(null);

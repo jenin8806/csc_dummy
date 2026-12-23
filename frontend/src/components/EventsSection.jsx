@@ -1,11 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CalendarDays, History, Globe, UsersRound } from 'lucide-react';
-import captureTheFlagPhoto from '../assets/events/capture-the-flag-upcoming.jpg';
-import hackverseThreePhoto from '../assets/events/hackverse-3.jpg';
-import csgcBriefingPhoto from '../assets/events/csgc-2.jpg';
-import expertLecturePhoto from '../assets/events/expert-lecture-careers.jpg';
-import cyberAwarenessPhoto from '../assets/events/cyber-awareness.jpg';
+import captureTheFlagPhoto from '../assets/optimized/capture-the-flag-upcoming.webp';
+import hackverseThreePhoto from '../assets/optimized/hackverse-3.webp';
 
 export default function EventsSection({ activeTab = 'upcoming' }) {
   const navigate = useNavigate();
@@ -34,7 +31,7 @@ export default function EventsSection({ activeTab = 'upcoming' }) {
     },
     {
       id: 'hackverse-2',
-      image: '/gallery/h2-7.webp',
+      image: '/gallery/h2-7-sm.webp',
       title: 'HACKVERSE Episode 2: ACCESS GRANTED',
       category: 'FLAGSHIP WORKSHOP',
       participants: '200+ participants',
@@ -42,39 +39,15 @@ export default function EventsSection({ activeTab = 'upcoming' }) {
     },
     {
       id: 'hackverse-1',
-      image: '/gallery/h1-12.webp',
+      image: '/gallery/h1-12-sm.webp',
       title: 'HACKVERSE Episode 1: The Journey Begins',
       category: 'INAUGURAL EVENT',
       participants: '300+ participants',
       description: 'An introduction to software vulnerabilities, data breaches, and the dark web.'
     },
     {
-      id: 'csgc-2',
-      image: csgcBriefingPhoto,
-      title: 'CSGC 2.0 Briefing',
-      category: 'CHALLENGE BRIEFING',
-      participants: '95 participants',
-      description: 'Hemang Prakhar introduced students to the Cybersecurity Grand Challenge 2.0.'
-    },
-    {
-      id: 'expert-lecture-careers',
-      image: expertLecturePhoto,
-      title: 'Expert Lecture on Careers in Cybersecurity',
-      category: 'INDUSTRY TALK',
-      participants: '90+ participants',
-      description: 'A discussion about career paths, certifications, and roles in offensive and defensive security.'
-    },
-    {
-      id: 'cyber-awareness',
-      image: cyberAwarenessPhoto,
-      title: 'Cyber Awareness Session',
-      category: 'COMMUNITY SEMINAR',
-      participants: '92 participants',
-      description: 'Interactive cybersecurity awareness and digital hygiene seminar for university students and faculty.'
-    },
-    {
       id: 'devsecops-past-workshop',
-      image: '/gallery/dev-6.webp',
+      image: '/gallery/dev-6-sm.webp',
       alt: 'Students attending the DevSecOps and Cloud Security workshop at Nirma University',
       title: 'Workshop on DevSecOps & Cloud Security',
       category: 'TECHNICAL WORKSHOP',
@@ -122,7 +95,7 @@ export default function EventsSection({ activeTab = 'upcoming' }) {
                     src={event.image}
                     alt={event.alt || ''}
                     className="card-thumb-img"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                   {!event.date && (

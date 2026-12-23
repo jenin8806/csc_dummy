@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { ArrowRight, Bug, Building2, Code, GraduationCap, KeyRound, Search, X } from 'lucide-react';
-import adaniAchievementImg from '../assets/adani-achievement.jpg';
+import adaniAchievementImg from '../assets/optimized/adani-achievement.webp';
 
 export default function AchievementsSection() {
   const dialog = useRef(null);
@@ -27,7 +27,7 @@ export default function AchievementsSection() {
                   src={adaniAchievementImg}
                   alt="CSC Team representing Nirma University at Adani CTF"
                   className="achievement-img grayscale-hover"
-                  loading="lazy"
+                  fetchpriority="low"
                   decoding="async"
                 />
                 <div className="achievement-photo-overlay" />

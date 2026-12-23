@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
-import workshop from '../assets/events/devsecops-workshop.png';
-import competition from '../assets/events/hackverse-3.jpg';
-import talk from '../assets/events/expert-lecture-careers.jpg';
+import workshop from '../assets/optimized/devsecops-workshop.webp';
+import competition from '../assets/optimized/hackverse-3.webp';
+import talk from '../assets/optimized/expert-lecture-careers.webp';
 
 const initiatives = [
   {
@@ -32,7 +32,7 @@ export default function WhatWeDoSection() {
         </header>
         <div className="activity-photo">
           {initiatives.map(({ title, image }, index) => (
-            <img key={title} src={image} alt="" loading="lazy" decoding="async" className={selected === index ? 'selected' : ''} />
+            <img key={title} src={image} alt="" loading="eager" decoding="async" className={selected === index ? 'selected' : ''} />
           ))}
         </div>
         <div className="activity-list">

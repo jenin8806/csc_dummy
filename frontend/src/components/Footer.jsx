@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import React from 'react';
 import { Mail } from 'lucide-react';
 import SocialLinks from './SocialLinks';
-import cscLogo from '../assets/CyberSecurity.png';
+import cscLogo from '../assets/optimized/logo.webp';
 
 export default function Footer() {
   return (
@@ -32,8 +32,10 @@ export default function Footer() {
             <h4 className="footer-col-title">Quick Links</h4>
             <ul className="footer-nav-list">
               <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/what-we-do">What We Do</Link></li>
               <li><Link to="/events">Events</Link></li>
               <li><Link to="/team">Team</Link></li>
+              <li><Link to="/gallery">Gallery</Link></li>
               <li><Link to="/contact">Contact</Link></li>
             </ul>
           </div>

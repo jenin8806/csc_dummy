@@ -16,7 +16,16 @@ if (serveSite) {
   }
 
   // API routes and their JSON 404 handler are already registered in app.js.
-  app.use(express.static(dist, { redirect: false }));
+  // Vite fingerprints bundled assets. Public gallery URLs can change in place.
+  app.use('/assets', express.static(path.join(dist, 'assets'), { maxAge: '1y', immutable: true }));
+  app.use(express.static(dist, {
+    redirect: false,
+    setHeaders(res, file) {
+      if (/\.(webp|jpe?g|png)$/i.test(file)) {
+        res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+      }
+    }
+  }));
   app.get('*', (req, res) => {
     if (path.extname(req.path) || !req.accepts('html')) return res.sendStatus(404);
     res.sendFile(path.join(dist, 'index.html'));
