@@ -1,5 +1,7 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
-import { Instagram, Linkedin, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import SocialLinks from './SocialLinks';
 import cscLogo from '../assets/CyberSecurity.png';
 
 export default function Footer() {
@@ -29,10 +31,10 @@ export default function Footer() {
           <div className="footer-links-col">
             <h4 className="footer-col-title">Quick Links</h4>
             <ul className="footer-nav-list">
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#events">Events</a></li>
-              <li><a href="#team">Team</a></li>
-              <li><a href="mailto:csc.nu@nirmauni.ac.in">Contact</a></li>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/events">Events</Link></li>
+              <li><Link to="/team">Team</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
             </ul>
           </div>
 
@@ -46,24 +48,7 @@ export default function Footer() {
               </a>
             </div>
             <div className="footer-social-icons-row">
-              <a
-                href="https://www.linkedin.com/company/cyber-security-club-itnu/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Cyber Security Club on LinkedIn"
-                className="footer-social-icon-btn"
-              >
-                <Linkedin aria-hidden="true" />
-              </a>
-              <a
-                href="https://instagram.com/csc.itnu"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="footer-social-icon-btn"
-              >
-                <Instagram aria-hidden="true" />
-              </a>
+              <SocialLinks className="footer-social-icon-btn" />
             </div>
           </div>
         </div>

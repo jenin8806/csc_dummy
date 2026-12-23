@@ -33,6 +33,8 @@ export default function RecruitmentModal({ isOpen, onClose, defaultTrack, onShow
 
       if (res.ok && data.success) {
         setSuccess(true);
+      } else if (res.status === 503) {
+        onShowToast('Applications are temporarily unavailable. Please email csc.nu@nirmauni.ac.in.', 'error');
       } else if (res.status === 409) {
         onShowToast('An application already exists for this student ID or email.', 'error');
       } else {

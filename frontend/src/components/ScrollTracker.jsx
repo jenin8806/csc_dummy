@@ -1,44 +1,64 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUp } from 'lucide-react';
+import SocialLinks from './SocialLinks';
 
 export default function ScrollTracker() {
-  const [scrollPct, setScrollPct] = useState(0);
+  const fill = useRef(null);
+  const [atTop, setAtTop] = useState(() => window.scrollY <= 0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      setScrollPct(Math.min(Math.max(pct, 0), 100));
-    };
+    const nativeProgress = CSS.supports('animation-timeline: scroll(root block)');
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    const bar = fill.current;
+    let previousTop;
+    let frame;
+    function update() {
+      frame = undefined;
+      const root = document.documentElement;
+      const range = root.scrollHeight - root.clientHeight;
+      const progress = range > 0 ? Math.max(0, Math.min(window.scrollY / range, 1)) : 0;
+      bar.style.transform = 'scaleY(' + progress + ')';
+    }
+    function schedule() {
+      const nextTop = window.scrollY <= 0;
+      if (previousTop !== nextTop) {
+        previousTop = nextTop;
+        setAtTop(nextTop);
+      }
+      if (!nativeProgress && frame === undefined) frame = requestAnimationFrame(update);
+    }
+
+    const observer = nativeProgress ? null : new ResizeObserver(schedule);
+    observer?.observe(document.body);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    schedule();
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
+  function scrollPage() {
+    const nextSection = document.querySelector('.home-page #hero + section');
+    if (!atTop) window.scrollTo({ top: 0 });
+    else if (nextSection) nextSection.scrollIntoView();
+    else window.scrollBy({ top: window.innerHeight * 0.8 });
+  }
 
+  const Arrow = atTop ? ArrowDown : ArrowUp;
   return (
-    <button
-      className="scroll-tracker-editorial"
-      onClick={scrollToTop}
-      aria-label="Scroll to top"
-      title="Scroll to top"
-    >
-      <span className="scroll-editorial-text">Scroll to top</span>
-      <div className="scroll-editorial-track">
-        <div
-          className="scroll-editorial-fill"
-          style={{ height: `${scrollPct}%` }}
-        />
-      </div>
-    </button>
+    <div className="scroll-rail">
+      <button type="button" className="scroll-tracker-editorial" onClick={scrollPage}>
+        <Arrow size={16} aria-hidden="true" />
+        <span className="scroll-editorial-text">{atTop ? 'Scroll down' : 'Scroll to top'}</span>
+        <span className="scroll-editorial-track" aria-hidden="true">
+          <span className="scroll-editorial-fill" ref={fill} />
+        </span>
+      </button>
+      <SocialLinks className="scroll-social" />
+    </div>
   );
 }
-
-

@@ -28,7 +28,7 @@ router.post('/verify-flag', async (req, res) => {
 
     // Log to DB if MongoDB connected
     try {
-      await FlagSubmission.create({
+      if (FlagSubmission.db.readyState === 1) await FlagSubmission.create({
         challengeId: 'CHALL_01_HEX_ROT13',
         flagSubmitted: trimmedFlag,
         isCorrect,

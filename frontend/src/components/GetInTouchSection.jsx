@@ -5,8 +5,6 @@ export default function GetInTouchSection({ onOpenModal }) {
   return (
     <section className="get-in-touch-fullscreen-section" id="contact">
       <div className="get-in-touch-grid-layer" aria-hidden="true" />
-      <div className="get-in-touch-glow-cyan" aria-hidden="true" />
-      <div className="get-in-touch-glow-orange" aria-hidden="true" />
       <div className="get-in-touch-free-content">
         <span className="section-tag" style={{ marginBottom: '20px' }}>GET IN TOUCH</span>
         <h2 className="get-in-touch-fullscreen-title">

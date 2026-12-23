@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import clubLogo from '../assets/CyberSecurity.png';
 import { Minus, Plus } from 'lucide-react';
 
 export default function FAQSection() {
@@ -34,7 +35,7 @@ export default function FAQSection() {
           <h2 className="section-title">Frequently asked <span className="highlight-cyan">questions</span></h2>
         </header>
 
-        <div className="faq-accordion">
+        <div className="faq-accordion faq-chat">
           {faqs.map((faq, idx) => {
             const isActive = activeIndex === idx;
             return (
@@ -47,6 +48,7 @@ export default function FAQSection() {
                 </button>
                 <div className="faq-answer-panel" id={`faq-answer-${idx}`} hidden={!isActive}>
                   <div className="faq-answer-inner">
+                    <img src={clubLogo} width="34" height="34" alt="CSC" loading="lazy" />
                     <p>{faq.a}</p>
                   </div>
                 </div>

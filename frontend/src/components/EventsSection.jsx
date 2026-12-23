@@ -1,16 +1,14 @@
-import React, { useState } from 'react';
-import { CalendarDays, History, MapPin, UsersRound } from 'lucide-react';
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CalendarDays, History, Globe, UsersRound } from 'lucide-react';
 import captureTheFlagPhoto from '../assets/events/capture-the-flag-upcoming.jpg';
-import hackverseOnePhoto from '../assets/events/hackverse-1.jpg';
-import hackverseTwoPhoto from '../assets/events/hackverse-2.jpg';
 import hackverseThreePhoto from '../assets/events/hackverse-3.jpg';
 import csgcBriefingPhoto from '../assets/events/csgc-2.jpg';
 import expertLecturePhoto from '../assets/events/expert-lecture-careers.jpg';
 import cyberAwarenessPhoto from '../assets/events/cyber-awareness.jpg';
-import devSecOpsPhoto from '../assets/events/devsecops-past-workshop.jpg';
 
-export default function EventsSection() {
-  const [activeTab, setActiveTab] = useState('upcoming');
+export default function EventsSection({ activeTab = 'upcoming' }) {
+  const navigate = useNavigate();
 
   const upcomingEvents = [
     {
@@ -21,7 +19,7 @@ export default function EventsSection() {
       participants: 'Open to All',
       date: 'Date to be announced',
       description: 'Solve challenges in web security, cryptography, reverse engineering, and digital forensics.',
-      location: 'Venue to be announced'
+      location: 'Online'
     }
   ];
 
@@ -36,7 +34,7 @@ export default function EventsSection() {
     },
     {
       id: 'hackverse-2',
-      image: hackverseTwoPhoto,
+      image: '/gallery/h2-7.webp',
       title: 'HACKVERSE Episode 2: ACCESS GRANTED',
       category: 'FLAGSHIP WORKSHOP',
       participants: '200+ participants',
@@ -44,7 +42,7 @@ export default function EventsSection() {
     },
     {
       id: 'hackverse-1',
-      image: hackverseOnePhoto,
+      image: '/gallery/h1-12.webp',
       title: 'HACKVERSE Episode 1: The Journey Begins',
       category: 'INAUGURAL EVENT',
       participants: '300+ participants',
@@ -76,7 +74,8 @@ export default function EventsSection() {
     },
     {
       id: 'devsecops-past-workshop',
-      image: devSecOpsPhoto,
+      image: '/gallery/dev-6.webp',
+      alt: 'Students attending the DevSecOps and Cloud Security workshop at Nirma University',
       title: 'Workshop on DevSecOps & Cloud Security',
       category: 'TECHNICAL WORKSHOP',
       participants: '110+ participants',
@@ -89,11 +88,8 @@ export default function EventsSection() {
   return (
     <section className="events-section reveal-on-scroll" id="events">
       <div className="section-container">
-        <header className="section-header" style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <h2 className="section-title">EVENTS &amp; <span className="copper-text">WORKSHOPS</span></h2>
-          <p className="events-lead-subtitle">
-            Join our cybersecurity workshops, competitions, and industry talks.
-          </p>
+        <header className="section-header">
+          <h2 className="section-title">Events &amp; <span className="copper-text">workshops</span></h2>
           <div className="events-tabs-wrapper">
             <div className="events-tabs-container" role="group" aria-label="Filter events">
               <div className={`events-tab-glider glider-${activeTab}`} aria-hidden="true" />
@@ -101,17 +97,17 @@ export default function EventsSection() {
                 type="button"
                 className={`events-tab-btn ${activeTab === 'upcoming' ? 'active' : ''}`}
                 aria-pressed={activeTab === 'upcoming'}
-                onClick={() => setActiveTab('upcoming')}
+                onClick={() => navigate('/events')}
               >
-                <CalendarDays size={16} aria-hidden="true" /> Upcoming Events
+                <CalendarDays size={16} aria-hidden="true" /> Upcoming
               </button>
               <button
                 type="button"
                 className={`events-tab-btn ${activeTab === 'past' ? 'active' : ''}`}
                 aria-pressed={activeTab === 'past'}
-                onClick={() => setActiveTab('past')}
+                onClick={() => navigate('/events/past')}
               >
-                <History size={16} aria-hidden="true" /> Past Events
+                <History size={16} aria-hidden="true" /> Past events
               </button>
             </div>
           </div>
@@ -124,16 +120,12 @@ export default function EventsSection() {
                 <div className="card-image-wrap">
                   <img
                     src={event.image}
-                    alt=""
+                    alt={event.alt || ''}
                     className="card-thumb-img"
                     loading="lazy"
+                    decoding="async"
                   />
-                  {event.date ? (
-                    <div className="card-date-overlay" aria-label={event.date}>
-                      <span className="date-month">TBA</span>
-                      <span className="date-day">SOON</span>
-                    </div>
-                  ) : (
+                  {!event.date && (
                     <span className="card-badge-category">{event.category}</span>
                   )}
                 </div>
@@ -144,10 +136,15 @@ export default function EventsSection() {
                     <UsersRound size={15} aria-hidden="true" /> <span>{event.participants}</span>
                   </div>
                   <p className="card-event-description">{event.description}</p>
+                  {event.date && (
+                    <span className="card-location-meta">
+                      <CalendarDays size={15} aria-hidden="true" /> {event.date}
+                    </span>
+                  )}
                   {event.location && (
                     <div className="card-footer-action">
                       <span className="card-location-meta">
-                        <MapPin size={15} aria-hidden="true" /> {event.location}
+                        <Globe size={15} aria-hidden="true" /> {event.location}
                       </span>
                     </div>
                   )}

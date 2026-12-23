@@ -1,39 +1,62 @@
-﻿import React from 'react';
-import { Flag, Laptop, Presentation } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import workshop from '../assets/events/devsecops-workshop.png';
+import competition from '../assets/events/hackverse-3.jpg';
+import talk from '../assets/events/expert-lecture-careers.jpg';
 
 const initiatives = [
   {
     title: 'Workshops',
     description: 'Get comfortable with Linux, web security, and network defense through hands-on labs.',
-    Icon: Laptop
+    image: workshop
   },
   {
     title: 'Capture the Flag',
     description: 'Solve security puzzles with other students. Train for national competitions or try a CTF for the first time.',
-    Icon: Flag
+    image: competition
   },
   {
     title: 'Guest talks',
     description: 'Hear from people who work in cybersecurity and ask them how they got started.',
-    Icon: Presentation
+    image: talk
   }
 ];
 
 export default function WhatWeDoSection() {
+  const [selected, setSelected] = useState(0);
   return (
-    <section className="what-we-do-section reveal-on-scroll" id="what-we-do">
-      <div className="section-container">
+    <section className="what-we-do-section" id="what-we-do">
+      <div className="section-container activity-layout">
         <header className="section-header">
           <h2 className="section-title">What we <span className="copper-text">do</span></h2>
         </header>
-        <div className="what-we-do-grid">
-          {initiatives.map(({ title, description, Icon }) => (
-            <article key={title} className="initiative">
-              <Icon size={26} aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
+        <div className="activity-photo">
+          {initiatives.map(({ title, image }, index) => (
+            <img key={title} src={image} alt="" loading="lazy" decoding="async" className={selected === index ? 'selected' : ''} />
           ))}
+        </div>
+        <div className="activity-list">
+          {initiatives.map(({ title, description }, index) => {
+            const active = selected === index;
+            const Icon = active ? ArrowDownRight : ArrowRight;
+            return (
+              <article className="initiative" key={title}>
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setSelected(index)}
+                    aria-pressed={active}
+                    aria-controls={'activity-' + index}
+                  >
+                    {title} <Icon size={23} aria-hidden="true" />
+                  </button>
+                </h3>
+                <div className="activity-answer" id={'activity-' + index} aria-hidden={!active}>
+                  <p><span>{description}</span></p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

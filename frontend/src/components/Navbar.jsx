@@ -1,24 +1,67 @@
 import React, { useState, useEffect } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { pageTitles } from '../pages';
 import cscLogo from '../assets/CyberSecurity.png';
 
-export default function Navbar({ onOpenModal }) {
-  const [scrolled, setScrolled] = useState(false);
+export default function Navbar({ home, pages, onOpenModal }) {
+  const [pastHero, setPastHero] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const scrolled = !home || pastHero;
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+    if (!home) return;
+    const hero = document.getElementById('hero');
+    const stage = hero.querySelector('.hero-stage');
+    let releasePoint = 0;
+    let previous;
+    function updateHeader() {
+      const next = window.scrollY > releasePoint;
+      if (previous === next) return;
+      previous = next;
+      setPastHero(next);
+      if (!next) setMobileOpen(false);
+    }
+
+    function measureHero() {
+      releasePoint = hero.offsetHeight - stage.offsetHeight;
+      updateHeader();
+    }
+
+    measureHero();
+    const sizes = new ResizeObserver(measureHero);
+    sizes.observe(hero);
+    sizes.observe(stage);
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    return () => {
+      sizes.disconnect();
+      window.removeEventListener('scroll', updateHeader);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [home]);
+
+  function goHome() {
+    setMobileOpen(false);
+    if (home) window.scrollTo({ top: 0 });
+  }
+
+  const navigation = <>
+    <NavLink to="/" end className="nav-link" onClick={goHome}>Home</NavLink>
+    {pages.filter(([slug]) => slug !== 'contact').map(([slug]) => (
+      <NavLink key={slug} to={'/' + slug} className="nav-link" onClick={() => setMobileOpen(false)}>
+        {pageTitles['/' + slug]}
+      </NavLink>
+    ))}
+  </>;
 
   return (
-    <header className={`navbar-wrapper ${scrolled ? 'scrolled' : ''}`} id="main-nav">
+    <header
+      className={`navbar-wrapper ${scrolled ? 'scrolled' : ''}`}
+      id="main-nav"
+      inert={scrolled ? undefined : ''}
+    >
       <div className="nav-container">
         {/* Brand */}
-        <a href="#hero" className="brand-logo" onClick={() => setMobileOpen(false)}>
+        <Link to="/" className="brand-logo" onClick={goHome}>
           <img
             src={cscLogo}
             alt="Cyber Security Club"
@@ -28,16 +71,11 @@ export default function Navbar({ onOpenModal }) {
             <span className="brand-title-main">Cyber Security Club</span>
             <span className="brand-title-sub">Nirma University</span>
           </div>
-        </a>
+        </Link>
 
         {/* Links */}
         <nav className="nav-links">
-          <a href="#what-we-do" className="nav-link">What We Do</a>
-          <a href="#about" className="nav-link">About</a>
-          <a href="#events" className="nav-link">Events</a>
-          <a href="#team" className="nav-link">Our Team</a>
-          <a href="#achievements" className="nav-link">Achievements</a>
-          <a href="#faq" className="nav-link">FAQ</a>
+          {navigation}
         </nav>
 
         {/* Actions */}
@@ -64,12 +102,7 @@ export default function Navbar({ onOpenModal }) {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <nav className="mobile-drawer" id="mobile-navigation" aria-label="Mobile navigation">
-          <a href="#what-we-do" className="nav-link" onClick={() => setMobileOpen(false)}>What We Do</a>
-          <a href="#about" className="nav-link" onClick={() => setMobileOpen(false)}>About</a>
-          <a href="#events" className="nav-link" onClick={() => setMobileOpen(false)}>Events</a>
-          <a href="#team" className="nav-link" onClick={() => setMobileOpen(false)}>Our Team</a>
-          <a href="#achievements" className="nav-link" onClick={() => setMobileOpen(false)}>Achievements</a>
-          <a href="#faq" className="nav-link" onClick={() => setMobileOpen(false)}>FAQ</a>
+          {navigation}
           <button
             className="cyber-btn cyber-btn-primary"
             style={{ width: '100%', marginTop: '10px' }}

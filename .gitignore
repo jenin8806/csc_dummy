@@ -1,3 +1,13 @@
-node_modules
-scratch_crops
-temp_board_members
+node_modules/
+dist/
+.netlify/
+.local-archive/
+/Events/
+/scratch_crops/
+/temp_board_members/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

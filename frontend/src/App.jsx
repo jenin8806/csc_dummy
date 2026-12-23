@@ -1,13 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useLayoutEffect } from 'react';
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { documentTitle } from './pages';
+import CyberPreloader from './components/CyberPreloader';
 import CyberCursor from './components/CyberCursor';
 import CyberCanvas from './components/CyberCanvas';
 import ScrollTracker from './components/ScrollTracker';
 import CyberQuizWidget from './components/CyberQuizWidget';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import ClubOverview from './components/ClubOverview';
 import WhatWeDoSection from './components/WhatWeDoSection';
 import AboutSection from './components/AboutSection';
 import EventsSection from './components/EventsSection';
+import Gallery from './components/Gallery';
 import CouncilSection from './components/CouncilSection';
 import AchievementsSection from './components/AchievementsSection';
 import FAQSection from './components/FAQSection';
@@ -15,46 +20,58 @@ import GetInTouchSection from './components/GetInTouchSection';
 import RecruitmentModal from './components/RecruitmentModal';
 import Footer from './components/Footer';
 
+const pages = [
+  ['what-we-do', WhatWeDoSection],
+  ['about', AboutSection],
+  ['events', EventsSection],
+  ['team', CouncilSection],
+  ['gallery', Gallery],
+  ['contact', GetInTouchSection]
+];
+
 export default function App() {
+  const { pathname, hash } = useLocation();
+  const path = pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  const home = path === '/';
+  const page = path === '/events/past' ? '/events' : path;
+  const legacy = home && pages.find(([slug]) => hash === '#' + slug);
+  const [showIntro] = useState(() => home && !hash);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState('web');
   const [toasts, setToasts] = useState([]);
 
-  // Setup Appear-On-Scroll IntersectionObserver
-  useEffect(() => {
-    const revealAll = () => {
-      const elements = document.querySelectorAll('.reveal-on-scroll');
-      elements.forEach((el) => {
-        el.classList.add('is-visible');
-      });
-    };
+  useLayoutEffect(() => {
+    document.title = documentTitle(path);
+    const section = home && hash && document.getElementById(hash.slice(1));
+    if (section) section.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+    setModalOpen(false);
+  }, [path, home, hash]);
 
-    // Immediately reveal on load or hash jump
-    revealAll();
+  useLayoutEffect(() => {
+    // Prepare before first paint so the observer never hides already visible content.
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const observerCallback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-        }
-      });
-    };
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.replace('reveal-pending', 'is-visible');
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -4% 0px' });
 
-    const observer = new IntersectionObserver(observerCallback, {
-      threshold: 0.01,
-      rootMargin: '100px 0px 100px 0px'
+    const groups = document.querySelectorAll(
+      '.section-header, .club-goal, .activity-photo, .achievement-spotlight-grid, .get-in-touch-free-content'
+    );
+    groups.forEach(group => {
+      group.classList.add('reveal-pending');
+      observer.observe(group);
     });
-
-    const elements = document.querySelectorAll('.reveal-on-scroll');
-    elements.forEach((el) => observer.observe(el));
-
-    window.addEventListener('hashchange', revealAll);
-
     return () => {
       observer.disconnect();
-      window.removeEventListener('hashchange', revealAll);
+      groups.forEach(group => group.classList.remove('reveal-pending'));
     };
-  }, []);
+  }, [page]);
 
   const showToast = (message, type = 'info') => {
     const id = Date.now();
@@ -69,41 +86,40 @@ export default function App() {
     setModalOpen(true);
   };
 
+  if (legacy) return <Navigate replace to={'/' + legacy[0]} />;
+
   return (
     <>
+      {showIntro && <CyberPreloader />}
       <CyberCursor />
       <CyberCanvas />
       <ScrollTracker />
       <CyberQuizWidget onOpenAdmission={() => handleOpenModal('web')} />
 
-      {/* Clean Glassmorphic Navbar */}
-      <Navbar onOpenModal={() => handleOpenModal('web')} onShowToast={showToast} />
+      <Navbar key={home ? 'home' : 'inner'} home={home} pages={pages} onOpenModal={() => handleOpenModal('web')} />
 
-      {/* Main Content Flow */}
-      <main id="main-content">
-        {/* 1. Hero Section */}
-        <HeroSection onOpenModal={() => handleOpenModal('web')} />
-
-        {/* 2. What We Do Section */}
-        <WhatWeDoSection />
-
-        {/* 3. About CSC (Mission & Vision) */}
-        <AboutSection />
-
-        {/* 4. Upcoming Operations & Events */}
-        <EventsSection />
-
-        {/* 5. Leadership Council */}
-        <CouncilSection />
-
-        {/* 6. Major Achievements */}
-        <AchievementsSection />
-
-        {/* 7. FAQ Section (Accordion) */}
-        <FAQSection />
-
-        {/* 8. Get In Touch (Parallax CTA) */}
-        <GetInTouchSection onOpenModal={() => handleOpenModal('web')} />
+      <main id="main-content" className={home ? 'home-page' : 'inner-page'}>
+        <Routes>
+          <Route path="/" element={<>
+            <HeroSection onOpenModal={() => handleOpenModal('web')} />
+            <ClubOverview />
+            <AchievementsSection />
+            <FAQSection />
+            <GetInTouchSection onOpenModal={() => handleOpenModal('web')} />
+          </>} />
+          {pages.map(([slug, Section]) => (
+            <Route key={slug} path={'/' + slug} element={<Section onOpenModal={() => handleOpenModal('web')} />} />
+          ))}
+          <Route path="/achievements" element={<Navigate replace to="/#achievements" />} />
+          <Route path="/faq" element={<Navigate replace to="/#faq" />} />
+          <Route path="/events/past" element={<EventsSection activeTab="past" />} />
+          <Route path="*" element={
+            <section className="section-container missing-page">
+              <h1 className="section-title">Page not found</h1>
+              <Link className="story-link" to="/">Return home</Link>
+            </section>
+          } />
+        </Routes>
       </main>
 
       {/* Recruitment Modal */}

@@ -1,0 +1,79 @@
+.team-section .team-header {
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.team-controls,
+.team-controls button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-controls button {
+  justify-content: center;
+  height: 44px;
+  padding: 0 16px;
+  background: var(--bg-card);
+  color: inherit;
+  border: 1px solid #ffffff30;
+  border-radius: 8px;
+  font: 600 .9rem var(--font-heading);
+  transition: color .2s, border-color .2s;
+}
+
+.team-controls button:hover,
+.team-controls button:focus-visible {
+  color: var(--accent-primary);
+  border-color: currentColor;
+}
+
+.team-gallery {
+  display: grid;
+  gap: 12px;
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+
+.team-row {
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 10px;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+
+.team-row:active { cursor: grabbing; }
+
+.team-track,
+.team-group {
+  display: flex;
+  width: max-content;
+}
+
+.team-group {
+  --gap: clamp(14px, 1.5vw, 22px);
+  gap: var(--gap);
+  padding-right: var(--gap);
+}
+
+.team-group .team-arch-card {
+  width: clamp(154px, 15vw, 196px);
+  text-align: center;
+  transition: transform .3s ease;
+}
+
+.team-group .team-arch-frame {
+  width: 88%;
+  margin-inline: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .team-group .team-arch-card:hover { transform: scale(1.03); }
+}

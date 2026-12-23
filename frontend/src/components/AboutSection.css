@@ -1,0 +1,97 @@
+#about { padding-block: clamp(36px, 5vw, 76px) var(--section-space); }
+.about-intro {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: 7%;
+}
+.about-intro .section-header { margin: 0; }
+.club-year {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font: 600 .78rem var(--font-ui);
+  color: #b8c9da;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.club-year::before { content: ""; width: 32px; height: 2px; background: var(--accent-primary); }
+.about-intro .section-title { font-size: clamp(3rem, 6vw, 5.75rem); }
+.about-intro .club-statement {
+  margin-top: 24px;
+  max-width: 36ch;
+  font: 500 clamp(1.12rem, 1.65vw, 1.55rem)/1.5 var(--font-heading);
+  letter-spacing: -.015em;
+}
+.about-intro figure { margin: 0; position: relative; }
+.about-intro figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.48;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.about-intro figcaption {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: #070b14df;
+  padding: 8px 12px;
+  font: 600 .75rem var(--font-ui);
+  border-radius: 6px;
+}
+.club-objectives, .club-faculty {
+  margin-top: var(--section-space);
+  padding-top: clamp(28px, 3vw, 46px);
+  border-top: var(--rule);
+}
+#about h2 {
+  font: 700 clamp(2rem, 3.2vw, 3rem)/1.1 var(--font-heading);
+  letter-spacing: -.05em;
+}
+.club-objectives ol, .faculty-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 4%;
+  margin-top: clamp(26px, 3vw, 42px);
+  list-style: none;
+}
+.club-objectives li { counter-increment: goal; }
+.club-objectives li::before {
+  content: counter(goal, decimal-leading-zero);
+  color: var(--accent-primary);
+  display: block;
+  margin-bottom: 12px;
+  font: 600 .9rem var(--font-ui);
+}
+#about h3 { font: 600 clamp(1.1rem, 1.55vw, 1.38rem)/1.25 var(--font-heading); }
+.club-objectives p, .faculty-list p { margin-top: 8px; color: #b5c3d5; line-height: 1.6; }
+.faculty-list a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: inherit;
+  text-decoration: none;
+}
+.faculty-list img {
+  width: clamp(68px, 7vw, 106px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.faculty-list p { font-size: .9rem; margin-top: 4px; }
+.faculty-list svg { flex: none; color: var(--accent-primary); }
+.faculty-list a:is(:hover,:focus-visible) h3 { color: var(--accent-primary); }
+@media(max-width: 1100px) and (min-width: 761px) {
+  .faculty-list a { flex-direction: column; text-align: center; }
+  .faculty-list svg { display: none; }
+}
+@media(max-width: 760px) {
+  .about-intro, .club-objectives ol, .faculty-list { grid-template-columns: 1fr; gap: 26px; }
+  .about-intro .club-statement { margin-top: 16px; }
+  .club-objectives li { padding-left: 40px; position: relative; }
+  .club-objectives li::before { position: absolute; left: 0; top: 4px; }
+  .faculty-list svg { margin-left: auto; }
+}
