@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Security Club | ITNU — Defend. Exploit. Innovate.</title>
+  
+  <!-- Meta SEO & Social Cards -->
+  <meta name="description" content="Official website of the Cyber Security Club at ITNU. Advancing cybersecurity education, ethical hacking, CTF competitions, threat research, and defensive innovation." />
+  <meta name="keywords" content="Cyber Security Club, ITNU, Ethical Hacking, CTF, Web Exploitation, Reverse Engineering, Cryptography, Red Team, Blue Team" />
+  <meta name="theme-color" content="#030712" />
+  <meta property="og:title" content="Cyber Security Club | ITNU" />
+  <meta property="og:description" content="Elite Collegiate Cybersecurity & CTF Research Society. Defend, Exploit, and Innovate." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Orbitron, Space Grotesk, JetBrains Mono, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,800;1,400&family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for Cyber/Tech icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="cyber-theme">
+  <!-- Scanline / CRT / Ambient Glow Overlays -->
+  <div class="crt-scanlines"></div>
+  <div class="ambient-glow glow-top-left"></div>
+  <div class="ambient-glow glow-bottom-right"></div>
+  
+  <!-- Background Interactive Canvas (Neural Matrix & Nodes) -->
+  <canvas id="cyber-canvas"></canvas>
+
+  <!-- Y-Axis Scroll Progress & Scroll-to-Top Dock -->
+  <div class="y-axis-scroll-tracker" id="y-scroll-tracker">
+    <button class="scroll-top-trigger" id="scroll-to-top-btn" title="Scroll to Top" aria-label="Scroll to top">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+    <div class="scroll-track-line">
+      <div class="scroll-progress-fill" id="scroll-progress-bar"></div>
+    </div>
+    <div class="scroll-percentage-text" id="scroll-pct-label">00%</div>
+  </div>
+
+  <!-- Bottom-Right Live Mouse Tracking & Telemetry HUD -->
+  <div class="mouse-tracker-hud" id="mouse-hud" title="Live System Telemetry & Mouse Coordinates">
+    <div class="hud-radar-icon">
+      <i class="fa-solid fa-crosshairs"></i>
+    </div>
+    <div class="hud-telemetry">
+      <div class="hud-line-top">
+        <span>LOC:</span>
+        <span class="hud-coords" id="hud-coords-val">X: 0000 | Y: 0000</span>
+      </div>
+      <div class="hud-line-bottom">
+        <span class="hud-status-dot"></span>
+        <span id="hud-sector-val">SECTOR: 0x4F_ITNU</span>
+        <span>|</span>
+        <span id="hud-latency-val">12ms</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper" id="main-nav">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo" id="brand-logo-btn">
+        <div class="logo-shield">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="shield-pulse"></span>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-title">CSC <span class="neon-text">ITNU</span></span>
+          <span class="brand-sub">ROOT//ACCESS_ESTABLISHED</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links">
+        <a href="#about" class="nav-link"><span class="code-bracket">[01]</span> About</a>
+        <a href="#domains" class="nav-link"><span class="code-bracket">[02]</span> Tracks</a>
+        <a href="#terminal-section" class="nav-link"><span class="code-bracket">[03]</span> Terminal</a>
+        <a href="#challenge" class="nav-link"><span class="code-bracket">[04]</span> CTF Lab</a>
+        <a href="#events" class="nav-link"><span class="code-bracket">[05]</span> Ops</a>
+        <a href="#team" class="nav-link"><span class="code-bracket">[06]</span> Council</a>
+      </nav>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <!-- Sound Effect Toggle -->
+        <button id="sfx-toggle" class="icon-btn" title="Toggle Cyber Audio FX" aria-label="Audio SFX Toggle">
+          <i class="fa-solid fa-volume-xmark" id="sfx-icon"></i>
+          <span class="tooltip">Audio SFX: OFF</span>
+        </button>
+        
+        <!-- Interactive Join Button -->
+        <button class="cyber-btn cyber-btn-primary" id="open-join-modal-btn">
+          <span class="btn-glitch-text" data-text="JOIN THE CLUB">JOIN THE CLUB</span>
+          <i class="fa-solid fa-terminal btn-icon"></i>
+        </button>
+
+        <!-- Mobile Menu Hamburger -->
+        <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#about" class="mobile-nav-link"><span class="code-bracket">// 01</span> About</a>
+      <a href="#domains" class="mobile-nav-link"><span class="code-bracket">// 02</span> Cyber Tracks</a>
+      <a href="#terminal-section" class="mobile-nav-link"><span class="code-bracket">// 03</span> Interactive Shell</a>
+      <a href="#challenge" class="mobile-nav-link"><span class="code-bracket">// 04</span> Mini CTF Lab</a>
+      <a href="#events" class="mobile-nav-link"><span class="code-bracket">// 05</span> Operations & Events</a>
+      <a href="#team" class="mobile-nav-link"><span class="code-bracket">// 06</span> Core Leadership</a>
+      <button class="cyber-btn cyber-btn-primary full-width" id="mobile-join-btn">
+        <span>INITIALIZE PROTOCOL // JOIN</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="main-content">
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+        <!-- Left Hero Content -->
+        <div class="hero-content">
+          <!-- Status Pill -->
+          <div class="status-pill animate-fade-in">
+            <span class="pulse-dot"></span>
+            <span class="status-code">SYSTEM_STATUS: <strong>ARMED & SECURE</strong></span>
+            <span class="status-divider">|</span>
+            <span class="status-recruitment">RECRUITING 2026-27</span>
+          </div>
+
+          <!-- Main Title with Glitch Effect -->
+          <h1 class="hero-title animate-slide-up">
+            <span class="glitch-word" data-text="DEFEND.">DEFEND.</span>
+            <span class="glitch-word highlight-cyan" data-text="EXPLOIT.">EXPLOIT.</span>
+            <br />
+            <span class="glitch-word highlight-emerald" data-text="INNOVATE.">INNOVATE.</span>
+          </h1>
+
+          <!-- Dynamic Rotating Typewriter Tagline -->
+          <div class="hero-typewriter-container">
+            <span class="typewriter-prefix">&gt; csc_itnu --focus=</span>
+            <span class="typewriter-text" id="typewriter-text"></span>
+            <span class="typewriter-cursor">_</span>
+          </div>
+
+          <!-- Mission Description -->
+          <p class="hero-desc">
+            The flagship cybersecurity society of <strong>Institute of Technology, Nirma University (ITNU)</strong>. We forge elite security researchers, bug hunters, and CTF champions through zero-day labs, real-world exploit simulations, and collegiate defense war-games.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="hero-cta-group">
+            <button class="cyber-btn cyber-btn-primary glow-pulse" id="hero-join-btn">
+              <span class="btn-text">INITIALIZE MEMBERSHIP</span>
+              <i class="fa-solid fa-bolt"></i>
+            </button>
+            <a href="#terminal-section" class="cyber-btn cyber-btn-secondary" id="hero-explore-btn">
+              <span class="btn-text">LAUNCH CLI SHELL</span>
+              <i class="fa-solid fa-code"></i>
+            </a>
+          </div>
+
+          <!-- Quick Metrics Bar -->
+          <div class="quick-tags">
+            <span class="quick-tag"><i class="fa-solid fa-flag"></i> #1 Tier College CTF Team</span>
+            <span class="quick-tag"><i class="fa-solid fa-bug"></i> Zero-Day Research</span>
+            <span class="quick-tag"><i class="fa-solid fa-shield-virus"></i> Red & Blue Teaming</span>
+          </div>
+        </div>
+
+        <!-- Right Hero Live Interactive Radar & Threat Hologram -->
+        <div class="hero-interactive-card">
+          <div class="hologram-card">
+            <div class="hologram-header">
+              <div class="hologram-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="hologram-title">
+                <i class="fa-solid fa-satellite-dish"></i> THREAT_RADAR // NODE_01
+              </div>
+              <div class="hologram-status">LIVE</div>
+            </div>
+
+            <div class="radar-visual-wrapper">
+              <!-- Animated Cyber Radar Scan Canvas -->
+              <div class="radar-circle circle-1"></div>
+              <div class="radar-circle circle-2"></div>
+              <div class="radar-circle circle-3"></div>
+              <div class="radar-crosshair-x"></div>
+              <div class="radar-crosshair-y"></div>
+              <div class="radar-sweep"></div>
+
+              <!-- Floating Threat Nodes -->
+              <div class="threat-node node-1" title="Vulnerability Patched">
+                <i class="fa-solid fa-shield"></i>
+                <span class="node-label">DEF-SEC #09</span>
+              </div>
+              <div class="threat-node node-2" title="Exploit Payload Simulated">
+                <i class="fa-solid fa-skull"></i>
+                <span class="node-label">PWN-CTF</span>
+              </div>
+              <div class="threat-node node-3" title="Cryptographic Hash Verified">
+                <i class="fa-solid fa-key"></i>
+                <span class="node-label">CRYPTO-256</span>
+              </div>
+
+              <!-- Center Shield Logo Core -->
+              <div class="radar-core-shield">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div class="core-pulse"></div>
+              </div>
+            </div>
+
+            <div class="hologram-footer">
+              <div class="footer-stat">
+                <span class="stat-lbl">LATENCY</span>
+                <span class="stat-val neon-green" id="ping-metric">14ms</span>
+              </div>
+              <div class="footer-stat">
+                <span class="stat-lbl">ENCRYPTION</span>
+                <span class="stat-val neon-cyan">AES-GCM-256</span>
+              </div>
+              <div class="footer-stat">
+                <span class="stat-lbl">SECTOR</span>
+                <span class="stat-val neon-purple">ITNU_ACAD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Ticker / Live Milestone Section -->
+    <section class="stats-section" id="stats">
+      <div class="section-container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-number" data-target="10">Top #<span class="count">0</span></div>
+              <div class="stat-label">National CTF Rankings</div>
+            </div>
+            <div class="stat-bar"><div class="stat-bar-fill fill-1"></div></div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <i class="fa-solid fa-users-viewfinder"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-number" data-target="650"><span class="count">0</span>+</div>
+              <div class="stat-label">Active Student Hackers</div>
+            </div>
+            <div class="stat-bar"><div class="stat-bar-fill fill-2"></div></div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <i class="fa-solid fa-flag-checkered"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-number" data-target="45"><span class="count">0</span>+</div>
+              <div class="stat-label">Flags Captured in 2025-26</div>
+            </div>
+            <div class="stat-bar"><div class="stat-bar-fill fill-3"></div></div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-number" data-target="30"><span class="count">0</span>+</div>
+              <div class="stat-label">Hands-on Workshops & CTFs</div>
+            </div>
+            <div class="stat-bar"><div class="stat-bar-fill fill-4"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Mission Manifesto -->
+    <section class="about-section" id="about">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-terminal"></i> DIRECTIVE // 01</div>
+          <h2 class="section-title">Forging The Next Generation of <span class="neon-text">Cyber Defenders</span></h2>
+          <p class="section-subtitle">We bridge the chasm between textbook theory and ruthless real-world cybersecurity warfare.</p>
+        </div>
+
+        <div class="about-manifesto-grid">
+          <div class="manifesto-card highlight-box">
+            <div class="box-tag">// 01_OFFENSIVE_TACTICS</div>
+            <h3>Ethical Exploitation</h3>
+            <p>From modern web vulnerability discovery (SSRF, GraphQL injection, OAuth flow breaks) to binary exploitation and memory corruption, we cultivate deep hacker mindset to find vulnerabilities before adversaries do.</p>
+            <div class="pill-tags">
+              <span>BurpSuite</span><span>GDB</span><span>Metasploit</span><span>Radare2</span>
+            </div>
+          </div>
+
+          <div class="manifesto-card highlight-box">
+            <div class="box-tag">// 02_DEFENSIVE_RESILIENCE</div>
+            <h3>Hardened Infrastructure</h3>
+            <p>Constructing enterprise-grade SOC pipelines, threat hunting telemetry, firewall orchestration, and incident mitigation routines to defend critical digital infrastructure against state-sponsored vectors.</p>
+            <div class="pill-tags">
+              <span>Splunk</span><span>Wazuh</span><span>Wireshark</span><span>Snort</span>
+            </div>
+          </div>
+
+          <div class="manifesto-card highlight-box">
+            <div class="box-tag">// 03_CTF_DOMINANCE</div>
+            <h3>Collegiate War Games</h3>
+            <p>We train specialized combat squads for high-stakes Capture The Flag (CTF) tournaments globally including DEFCON Quals, PicoCTF, HackTheBox University, and National Cyber Olympiads.</p>
+            <div class="pill-tags">
+              <span>PicoCTF</span><span>HackTheBox</span><span>TryHackMe</span><span>CTFtime</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid: Domain Tracks -->
+    <section class="domains-section" id="domains">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-network-wired"></i> SPECIALIZATIONS // 02</div>
+          <h2 class="section-title">Explore Our <span class="neon-text">Core Cyber Tracks</span></h2>
+          <p class="section-subtitle">Whether your passion is breaking cryptography, reverse-engineering malware, or auditing cloud clusters, there's a squad waiting for you.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Web Exploitation -->
+          <div class="bento-card bento-span-2" data-track="web">
+            <div class="bento-glow-fx"></div>
+            <div class="bento-top">
+              <span class="track-badge red"><i class="fa-solid fa-globe"></i> OFFENSIVE</span>
+              <span class="track-id">TRACK_01</span>
+            </div>
+            <h3 class="track-title">Web Application Exploitation & API Security</h3>
+            <p class="track-desc">
+              Master OWASP Top 10, cross-site leaks, zero-trust token bypasses, NoSQL injection, and microservices API vulnerabilities. Build custom automated scanners and fuzzers in Python and Go.
+            </p>
+            <div class="track-tech">
+              <span class="tech-tag">SQLi / XSS / SSRF</span>
+              <span class="tech-tag">JWT Exploits</span>
+              <span class="tech-tag">GraphQL Audits</span>
+              <span class="tech-tag">Burp Suite Pro</span>
+            </div>
+            <div class="bento-watermark"><i class="fa-solid fa-bug"></i></div>
+          </div>
+
+          <!-- Card 2: Cryptography & Blockchain -->
+          <div class="bento-card" data-track="crypto">
+            <div class="bento-glow-fx"></div>
+            <div class="bento-top">
+              <span class="track-badge purple"><i class="fa-solid fa-key"></i> CIPHERS</span>
+              <span class="track-id">TRACK_02</span>
+            </div>
+            <h3 class="track-title">Cryptography & Zero Knowledge</h3>
+            <p class="track-desc">
+              Crack RSA padding oracles, discrete logarithms, ECC curve weaknesses, and explore Zero-Knowledge Proofs & EVM Smart Contract exploits.
+            </p>
+            <div class="track-tech">
+              <span class="tech-tag">RSA / ECC</span>
+              <span class="tech-tag">ZK-SNARKs</span>
+              <span class="tech-tag">Foundry / Solidity</span>
+            </div>
+            <div class="bento-watermark"><i class="fa-solid fa-lock"></i></div>
+          </div>
+
+          <!-- Card 3: Reverse Engineering -->
+          <div class="bento-card" data-track="rev">
+            <div class="bento-glow-fx"></div>
+            <div class="bento-top">
+              <span class="track-badge cyan"><i class="fa-solid fa-microchip"></i> BINARY</span>
+              <span class="track-id">TRACK_03</span>
+            </div>
+            <h3 class="track-title">Reverse Engineering & Malware Analysis</h3>
+            <p class="track-desc">
+              Decompile x86_64/ARM binaries, dissect packed ransomware in sandboxes, defeat anti-debugging checks, and reconstruct obfuscated firmware.
+            </p>
+            <div class="track-tech">
+              <span class="tech-tag">Ghidra</span>
+              <span class="tech-tag">IDA Pro</span>
+              <span class="tech-tag">x64dbg</span>
+            </div>
+            <div class="bento-watermark"><i class="fa-solid fa-code-branch"></i></div>
+          </div>
+
+          <!-- Card 4: Binary Exploitation (Pwn) -->
+          <div class="bento-card" data-track="pwn">
+            <div class="bento-glow-fx"></div>
+            <div class="bento-top">
+              <span class="track-badge red"><i class="fa-solid fa-burst"></i> LOW-LEVEL</span>
+              <span class="track-id">TRACK_04</span>
+            </div>
+            <h3 class="track-title">Binary Exploitation & PWN</h3>
+            <p class="track-desc">
+              Hijack control flow via Stack & Heap buffer overflows, ROP chain gadgets, Format String vulnerabilities, and defeat ASLR / Canary mitigations.
+            </p>
+            <div class="track-tech">
+              <span class="tech-tag">ROP Chains</span>
+              <span class="tech-tag">Heap Exploitation</span>
+              <span class="tech-tag">Pwntools</span>
+            </div>
+            <div class="bento-watermark"><i class="fa-solid fa-terminal"></i></div>
+          </div>
+
+          <!-- Card 5: Forensics & Blue Teaming -->
+          <div class="bento-card bento-span-2" data-track="forensics">
+            <div class="bento-glow-fx"></div>
+            <div class="bento-top">
+              <span class="track-badge emerald"><i class="fa-solid fa-shield-cat"></i> DEFENSE</span>
+              <span class="track-id">TRACK_05</span>
+            </div>
+            <h3 class="track-title">Digital Forensics & Incident Response (DFIR)</h3>
+            <p class="track-desc">
+              Trace sophisticated intrusions by carving RAM volatile dumps with Volatility, dissecting PCAP packet streams, auditing Active Directory attack paths with BloodHound, and recreating threat actor timelines.
+            </p>
+            <div class="track-tech">
+              <span class="tech-tag">Volatility Memory Analysis</span>
+              <span class="tech-tag">Wireshark Deep Inspection</span>
+              <span class="tech-tag">Autopsy</span>
+              <span class="tech-tag">SIEM Threat Hunting</span>
+            </div>
+            <div class="bento-watermark"><i class="fa-solid fa-fingerprint"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Terminal & Shell Section -->
+    <section class="terminal-section" id="terminal-section">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-code"></i> SIMULATOR // 03</div>
+          <h2 class="section-title">Interactive <span class="neon-text">Hacker CLI Shell</span></h2>
+          <p class="section-subtitle">Test-drive the club's command environment right in your browser. Type commands to discover hidden flags, club events, and easter eggs.</p>
+        </div>
+
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="term-controls">
+              <span class="term-btn term-close"></span>
+              <span class="term-btn term-min"></span>
+              <span class="term-btn term-max"></span>
+            </div>
+            <div class="term-title">
+              <i class="fa-solid fa-terminal"></i> guest@csc-itnu-node-01: /usr/bin/security
+            </div>
+            <div class="term-actions">
+              <button class="term-action-btn" id="term-copy-btn" title="Copy Output"><i class="fa-regular fa-copy"></i></button>
+              <button class="term-action-btn" id="term-clear-btn" title="Clear Console"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+          </div>
+
+          <div class="terminal-body" id="terminal-output">
+            <div class="term-line term-banner">
+  _____  _____ _____   _____ _______ _   _ _   _ 
+ / ____|/ ____/ ____| |_   _|__   __| \ | | | | |
+| |    | (___| |        | |    | |  |  \| | | | |
+| |     \___ \ |        | |    | |  | . ` | | | |
+| |____ ____) | |____  _| |_   | |  | |\  | |_| |
+ \_____|_____/ \_____||_____|  |_|  |_| \_|\___/ 
+            </div>
+            <div class="term-line text-dim">
+              [+] CSC-ITNU Virtual Security Shell v4.2.0-STABLE (x86_64-itnu-linux)
+            </div>
+            <div class="term-line text-emerald">
+              [+] Authentication successful! Type <span class="cmd-highlight">help</span> to list available commands.
+            </div>
+            <div class="term-line text-cyan">
+              [i] Try typing: <span class="cmd-highlight">events</span>, <span class="cmd-highlight">flag</span>, <span class="cmd-highlight">scan</span>, <span class="cmd-highlight">leaderboard</span>, or <span class="cmd-highlight">matrix</span>!
+            </div>
+          </div>
+
+          <!-- Prompt & Input Line -->
+          <div class="terminal-prompt-line">
+            <span class="prompt-user">guest@csc-itnu</span><span class="prompt-colon">:</span><span class="prompt-path">~</span><span class="prompt-symbol">$</span>
+            <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" placeholder="Type a command (e.g. 'help', 'join', 'whoami', 'flag')..." autofocus />
+            <button class="term-submit-btn" id="terminal-submit-btn"><i class="fa-solid fa-arrow-turn-down"></i></button>
+          </div>
+
+          <!-- Command Quick Chips -->
+          <div class="quick-commands-bar">
+            <span class="qc-label">Quick Commands:</span>
+            <button class="qc-chip" data-cmd="help">help</button>
+            <button class="qc-chip" data-cmd="cat flag.txt">cat flag.txt</button>
+            <button class="qc-chip" data-cmd="events">events</button>
+            <button class="qc-chip" data-cmd="scan">scan</button>
+            <button class="qc-chip" data-cmd="leaderboard">leaderboard</button>
+            <button class="qc-chip" data-cmd="matrix">matrix</button>
+            <button class="qc-chip" data-cmd="join">join</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini CTF Interactive Challenge Lab -->
+    <section class="challenge-section" id="challenge">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-puzzle-piece"></i> WAR ROOM // 04</div>
+          <h2 class="section-title">Live <span class="neon-text">Cipher Cracker CTF</span></h2>
+          <p class="section-subtitle">Think you have what it takes? Decrypt the intercepted communication payload below to reveal the authorization token.</p>
+        </div>
+
+        <div class="challenge-box">
+          <div class="challenge-card">
+            <div class="challenge-meta">
+              <span class="diff-badge easy"><i class="fa-solid fa-signal"></i> LEVEL: CADET</span>
+              <span class="points-badge">+150 PTS</span>
+            </div>
+
+            <h3 class="challenge-heading">MISSION 0x1: Intercepted Hex-ROT13 Telemetry</h3>
+            <p class="challenge-info">
+              Our honeypot intercepted an encrypted payload transmitted by a rogue process inside the ITNU lab network. Decrypt it to claim the flag format: <code>CSC{...}</code>
+            </p>
+
+            <div class="cipher-display-box">
+              <div class="cipher-label"><i class="fa-solid fa-lock"></i> ENCRYPTED_CIPHERTEXT:</div>
+              <div class="cipher-content" id="challenge-ciphertext">
+                50 56 46 7b 68 30 6a 33 6b 66 5f 70 6c 6f 33 37 5f 31 37 61 68 7d
+              </div>
+              <div class="cipher-hint">
+                <i class="fa-regular fa-lightbulb"></i> Hint: Hex decoding &rarr; Caesar ROT-13 shift &rarr; Target Flag
+              </div>
+            </div>
+
+            <form class="challenge-submit-form" id="ctf-form">
+              <div class="input-with-icon">
+                <i class="fa-solid fa-key"></i>
+                <input type="text" id="flag-input" placeholder="Enter Flag (e.g. CSC{...})" autocomplete="off" required />
+              </div>
+              <button type="submit" class="cyber-btn cyber-btn-primary" id="submit-flag-btn">
+                <span>VERIFY EXPLOIT</span>
+                <i class="fa-solid fa-check-double"></i>
+              </button>
+            </form>
+
+            <div class="challenge-feedback" id="challenge-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operations & Events Schedule -->
+    <section class="events-section" id="events">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-calendar-days"></i> CALENDAR // 05</div>
+          <h2 class="section-title">Upcoming <span class="neon-text">Cyber Operations</span></h2>
+          <p class="section-subtitle">Mark your calendars for our high-intensity hackathons, defense drills, and guest masterclasses.</p>
+        </div>
+
+        <div class="events-timeline">
+          <!-- Event 1 -->
+          <div class="event-card">
+            <div class="event-date">
+              <span class="month">OCT</span>
+              <span class="day">24</span>
+              <span class="year">2026</span>
+            </div>
+            <div class="event-body">
+              <div class="event-tags">
+                <span class="tag-status live"><i class="fa-solid fa-circle"></i> REGISTRATION LIVE</span>
+                <span class="tag-cat">CTF COMPETITION</span>
+              </div>
+              <h3 class="event-title">NirmaCTF 2026: 24-Hour International WarGame</h3>
+              <p class="event-desc">
+                The flagship collegiate Jeopardy-style CTF hosted by CSC ITNU. Over $2,500 in bounties, 1,000+ teams competing in Web, Crypto, Reverse, and Forensics tracks.
+              </p>
+              <div class="event-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Online & Lab 304, ITNU</span>
+                <span><i class="fa-regular fa-clock"></i> 24 Hours Non-Stop</span>
+              </div>
+            </div>
+            <div class="event-action">
+              <button class="cyber-btn cyber-btn-outline event-reg-btn" data-event="NirmaCTF 2026">
+                REGISTER TEAM <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="event-card">
+            <div class="event-date">
+              <span class="month">NOV</span>
+              <span class="day">08</span>
+              <span class="year">2026</span>
+            </div>
+            <div class="event-body">
+              <div class="event-tags">
+                <span class="tag-status upcoming">UPCOMING</span>
+                <span class="tag-cat">BOOTCAMP</span>
+              </div>
+              <h3 class="event-title">Hands-On Zero-Day Hunting with Burp Suite Pro</h3>
+              <p class="event-desc">
+                Live interactive masterclass on modern API bug hunting, business logic flaws, OAuth vulnerabilities, and submitting your first valid HackerOne bounty.
+              </p>
+              <div class="event-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Auditorium B, Nirma University</span>
+                <span><i class="fa-regular fa-clock"></i> 10:00 AM - 04:00 PM</span>
+              </div>
+            </div>
+            <div class="event-action">
+              <button class="cyber-btn cyber-btn-outline event-reg-btn" data-event="Zero-Day Bootcamp">
+                RSVP SEAT <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="event-card">
+            <div class="event-date">
+              <span class="month">NOV</span>
+              <span class="day">28</span>
+              <span class="year">2026</span>
+            </div>
+            <div class="event-body">
+              <div class="event-tags">
+                <span class="tag-status upcoming">UPCOMING</span>
+                <span class="tag-cat">RED TEAM DRILL</span>
+              </div>
+              <h3 class="event-title">Operation Red Fortress: Active Directory Attack Simulation</h3>
+              <p class="event-desc">
+                Step into a multi-forest AD enterprise environment. Practice Kerberoasting, AS-REP roasting, DCSync attacks, and privilege escalation in a controlled sandbox.
+              </p>
+              <div class="event-meta">
+                <span><i class="fa-solid fa-location-dot"></i> Cybersecurity Cyber Range Lab</span>
+                <span><i class="fa-regular fa-clock"></i> 02:00 PM - 06:00 PM</span>
+              </div>
+            </div>
+            <div class="event-action">
+              <button class="cyber-btn cyber-btn-outline event-reg-btn" data-event="Operation Red Fortress">
+                RSVP SEAT <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Council / Team -->
+    <section class="team-section" id="team">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-user-shield"></i> ARCHITECTS // 06</div>
+          <h2 class="section-title">Core <span class="neon-text">Command Council</span></h2>
+          <p class="section-subtitle">Meet the student researchers and security enthusiasts driving innovation at CSC ITNU.</p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Member 1: President -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-crown avatar-icon"></i></div>
+              <span class="team-role-badge">PRESIDENT</span>
+            </div>
+            <h3 class="team-name">Dhruv Padhiyar</h3>
+            <div class="team-handle">President</div>
+            <p class="team-bio">Leading strategic vision, collegiate cyber operations, and security initiatives.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 2: Vice President -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-shield-halved avatar-icon"></i></div>
+              <span class="team-role-badge">VICE PRESIDENT</span>
+            </div>
+            <h3 class="team-name">Dhruv Matariya</h3>
+            <div class="team-handle">Vice President</div>
+            <p class="team-bio">Coordinating club executions, inter-collegiate partnerships, and high-impact initiatives.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 3: General Secretary -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-file-shield avatar-icon"></i></div>
+              <span class="team-role-badge">GENERAL SECRETARY</span>
+            </div>
+            <h3 class="team-name">Misari Lakhani</h3>
+            <div class="team-handle">General Secretary</div>
+            <p class="team-bio">Overseeing club administration, scheduling, operational workflows, and team synchronizations.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 4: General Secretary -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-clipboard-check avatar-icon"></i></div>
+              <span class="team-role-badge">GENERAL SECRETARY</span>
+            </div>
+            <h3 class="team-name">Hiya Vashi</h3>
+            <div class="team-handle">General Secretary</div>
+            <p class="team-bio">Managing documentation, administrative compliance, and organizational logistics.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 5: Managing Director -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-briefcase avatar-icon"></i></div>
+              <span class="team-role-badge">MANAGING DIRECTOR</span>
+            </div>
+            <h3 class="team-name">Ishan Wadhwa</h3>
+            <div class="team-handle">Managing Director</div>
+            <p class="team-bio">Directing club operations, executive executions, and strategic expansion plans.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 6: Managing Director -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-chart-line avatar-icon"></i></div>
+              <span class="team-role-badge">MANAGING DIRECTOR</span>
+            </div>
+            <h3 class="team-name">Hrushiraj Patel</h3>
+            <div class="team-handle">Managing Director</div>
+            <p class="team-bio">Driving program management, internal roadmaps, and event scale.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 7: Technical Head -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-terminal avatar-icon"></i></div>
+              <span class="team-role-badge">TECHNICAL HEAD</span>
+            </div>
+            <h3 class="team-name">Manthan Bhatt</h3>
+            <div class="team-handle">Technical Head</div>
+            <p class="team-bio">Leading technical workshops, CTF problem authoring, and offensive/defensive architecture.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 8: Technical Head -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-microchip avatar-icon"></i></div>
+              <span class="team-role-badge">TECHNICAL HEAD</span>
+            </div>
+            <h3 class="team-name">Kashyap Vadher</h3>
+            <div class="team-handle">Technical Head</div>
+            <p class="team-bio">Managing technical infrastructure, labs, challenges, and cyber training sessions.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 9: Software Developer -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-code avatar-icon"></i></div>
+              <span class="team-role-badge">SOFTWARE DEVELOPER</span>
+            </div>
+            <h3 class="team-name">Jiya Patel</h3>
+            <div class="team-handle">Software Developer</div>
+            <p class="team-bio">Building full-stack web applications, CTF portal infrastructure, and interactive tools.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 10: Software Developer -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-laptop-code avatar-icon"></i></div>
+              <span class="team-role-badge">SOFTWARE DEVELOPER</span>
+            </div>
+            <h3 class="team-name">Jenin Patel</h3>
+            <div class="team-handle">Software Developer</div>
+            <p class="team-bio">Developing resilient software solutions, backend APIs, and community tools.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 11: Public Relations Officer -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-bullhorn avatar-icon"></i></div>
+              <span class="team-role-badge">PUBLIC RELATIONS OFFICER</span>
+            </div>
+            <h3 class="team-name">Jenshi Gol</h3>
+            <div class="team-handle">Public Relations Officer</div>
+            <p class="team-bio">Connecting the club with industry speakers, sponsors, and student communities.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 12: Public Relations Officer -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-comments avatar-icon"></i></div>
+              <span class="team-role-badge">PUBLIC RELATIONS OFFICER</span>
+            </div>
+            <h3 class="team-name">Mahi Shah</h3>
+            <div class="team-handle">Public Relations Officer</div>
+            <p class="team-bio">Driving outreach initiatives, community engagement, and institutional partnerships.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 13: Publicity Head -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-palette avatar-icon"></i></div>
+              <span class="team-role-badge">PUBLICITY HEAD</span>
+            </div>
+            <h3 class="team-name">Krisha Malik</h3>
+            <div class="team-handle">Publicity Head</div>
+            <p class="team-bio">Orchestrating campaign publicity, creative designs, and brand visibility.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 14: Social Media Head -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-hashtag avatar-icon"></i></div>
+              <span class="team-role-badge">SOCIAL MEDIA HEAD</span>
+            </div>
+            <h3 class="team-name">Richa Patel</h3>
+            <div class="team-handle">Social Media Head</div>
+            <p class="team-bio">Curating social media content, digital presence, and member spotlight broadcasts.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Member 15: Treasurer -->
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-hexagon"><i class="fa-solid fa-coins avatar-icon"></i></div>
+              <span class="team-role-badge">TREASURER</span>
+            </div>
+            <h3 class="team-name">Krisha Popat</h3>
+            <div class="team-handle">Treasurer</div>
+            <p class="team-bio">Managing budget allocations, financial ledger, sponsorship funds, and audit filings.</p>
+            <div class="team-socials">
+              <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-circle-question"></i> INTEL // 07</div>
+          <h2 class="section-title">Frequently Asked <span class="neon-text">Questions</span></h2>
+          <p class="section-subtitle">Everything you need to know about getting started with CSC ITNU.</p>
+        </div>
+
+        <div class="faq-accordion">
+          <div class="faq-item active">
+            <div class="faq-question">
+              <span>Do I need prior hacking or CTF experience to join?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Not at all! We recruit students at all skill levels—from complete beginners (Cadets) who want to learn Python and basic Linux to experienced competitive players. We host beginner-friendly onboarding bootcamps every semester.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What benefits do members receive?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Members get access to our private lab server, sponsored TryHackMe & HackTheBox VIP vouchers, mentorship from alumni working in top cybersecurity companies, hands-on hardware hacking kits, and travel funding for national CTF finals.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How are recruitment selections conducted?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Our recruitment consists of a simple foundational challenge or portfolio submission, followed by a casual technical/non-technical interview where we evaluate your curiosity, problem-solving mindset, and dedication to learn.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Can students from branches other than CSE/IT join?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>Absolutely! Cybersecurity intersects with hardware (EC/EE), automotive systems (Mechanical/Mechatronics), policy, design, and cryptography. Any passionate ITNU student is welcome.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-banner-section">
+      <div class="section-container">
+        <div class="cta-box">
+          <div class="cta-glow"></div>
+          <div class="cta-content">
+            <span class="cta-tag"><i class="fa-solid fa-satellite"></i> JOIN THE CRUSADE</span>
+            <h2 class="cta-title">Ready to Elevate Your <span class="neon-text">Cyber Journey?</span></h2>
+            <p class="cta-desc">Join 650+ passionate students at ITNU defending networks, finding zero-days, and claiming CTF trophies worldwide.</p>
+            <div class="cta-buttons">
+              <button class="cyber-btn cyber-btn-primary glow-pulse" id="cta-join-btn">
+                <span>SUBMIT APPLICATION // 2026</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="cyber-btn cyber-btn-discord">
+                <i class="fa-brands fa-discord"></i>
+                <span>JOIN DISCORD SERVER</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Recruitment Modal -->
+  <div class="modal-backdrop" id="join-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-shield-virus neon-green"></i>
+          <span>PROTOCOL: NEW_MEMBER_REGISTRATION</span>
+        </div>
+        <button class="modal-close-btn" id="close-modal-btn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc">
+          Fill out the cryptographic telemetry below to apply for the upcoming <strong>CSC ITNU 2026-27 Cohort</strong>.
+        </p>
+
+        <form id="recruitment-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="applicant-name"><i class="fa-solid fa-user"></i> Full Name</label>
+              <input type="text" id="applicant-name" placeholder="Ada Lovelace" required />
+            </div>
+            <div class="form-group">
+              <label for="applicant-roll"><i class="fa-solid fa-id-badge"></i> Roll No / Student ID</label>
+              <input type="text" id="applicant-roll" placeholder="23BCE001" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="applicant-email"><i class="fa-solid fa-envelope"></i> University Email</label>
+              <input type="email" id="applicant-email" placeholder="23bce001@nirmauni.ac.in" required />
+            </div>
+            <div class="form-group">
+              <label for="applicant-track"><i class="fa-solid fa-crosshairs"></i> Primary Track of Interest</label>
+              <select id="applicant-track" required>
+                <option value="" disabled selected>Select Track...</option>
+                <option value="web">Web Application Security & Bug Hunting</option>
+                <option value="crypto">Cryptography & Blockchain Auditing</option>
+                <option value="binary">Binary Exploitation & Reverse Engineering</option>
+                <option value="dfir">Digital Forensics & Blue Team Defense</option>
+                <option value="events">Operations, Design & Community Management</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="applicant-exp"><i class="fa-solid fa-laptop-code"></i> Experience / Links (GitHub, HTB, TryHackMe, or projects)</label>
+            <textarea id="applicant-exp" rows="3" placeholder="Tell us about your interests, past projects, or why you want to join CSC ITNU..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="cyber-btn cyber-btn-primary full-width" id="submit-application-btn">
+              <span>TRANSMIT APPLICATION</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </form>
+
+        <div class="form-success-state" id="form-success">
+          <i class="fa-solid fa-circle-check neon-green success-icon"></i>
+          <h3>APPLICATION LOGGED SUCCESSFULLY!</h3>
+          <p>Your telemetry has been recorded in our encrypted database. Check your student email for onboarding instructions and Discord access within 48 hours.</p>
+          <button class="cyber-btn cyber-btn-secondary" id="modal-done-btn">ACKNOWLEDGE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="cyber-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="brand-logo footer-logo">
+            <div class="logo-shield">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="brand-meta">
+              <span class="brand-title">CSC <span class="neon-text">ITNU</span></span>
+              <span class="brand-sub">DEFEND // EXPLOIT // INNOVATE</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Official Cyber Security & Competitive Hacking Society of Institute of Technology, Nirma University, Ahmedabad.
+          </p>
+          <div class="footer-socials">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-heading">NAVIGATION</div>
+          <ul class="footer-links">
+            <li><a href="#about"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+            <li><a href="#domains"><i class="fa-solid fa-chevron-right"></i> Cyber Tracks</a></li>
+            <li><a href="#terminal-section"><i class="fa-solid fa-chevron-right"></i> Virtual Terminal</a></li>
+            <li><a href="#challenge"><i class="fa-solid fa-chevron-right"></i> CTF Challenge</a></li>
+            <li><a href="#events"><i class="fa-solid fa-chevron-right"></i> WarGames & Events</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-heading">CYBER RESOURCES</div>
+          <ul class="footer-links">
+            <li><a href="https://picoctf.org" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> PicoCTF Gym</a></li>
+            <li><a href="https://hackthebox.com" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> HackTheBox Academy</a></li>
+            <li><a href="https://owasp.org" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> OWASP Top 10</a></li>
+            <li><a href="https://ctftime.org" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> CTFtime Leaderboards</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-heading">SYSTEM DIAGNOSTICS</div>
+          <div class="sys-diag-box">
+            <div class="diag-row">
+              <span>STATUS:</span>
+              <span class="neon-green">ALL SYSTEMS OPERATIONAL</span>
+            </div>
+            <div class="diag-row">
+              <span>CAMPUS:</span>
+              <span>ITNU, AHMEDABAD</span>
+            </div>
+            <div class="diag-row">
+              <span>FIREWALL:</span>
+              <span class="neon-cyan">ENFORCING ZERO-TRUST</span>
+            </div>
+            <div class="diag-row">
+              <span>HASH:</span>
+              <span class="text-dim">SHA256: 0x9f8b...32e1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          &copy; 2026 Cyber Security Club, ITNU. Built with passion by students, for students.
+        </div>
+        <div class="footer-disclaimer">
+          All offensive security research is conducted strictly within authorized environments in compliance with legal and ethical standards.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/canvas-bg.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
