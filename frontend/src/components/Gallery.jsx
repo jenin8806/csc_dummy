@@ -6,13 +6,15 @@ import './Gallery.css';
 const series = {
   dev: 'DevSecOps & Cloud Security',
   h1: 'Hackverse · Episode 1',
-  h2: 'Hackverse · Episode 2'
+  h2: 'Hackverse · Episode 2',
+  h3: 'Hackverse · Episode 3'
 };
 const sequence = [
-  'dev-6','h1-11','h2-7','h1-12','dev-1','h1-3','h2-2','h1-14',
-  'dev-8','h1-6','h2-4','h1-5','dev-4','h1-13','h2-8','h1-2',
-  'dev-7','h1-1','h2-3','h1-10','dev-2','h1-8','h2-5','h1-9',
-  'dev-5','h1-4','h2-9','h1-15','dev-3','h1-7','h2-6','h1-16','h2-1'
+  'dev-6','h1-11','h3-5','h2-7','h1-12','dev-1','h1-3','h2-2',
+  'h1-14','h3-1','dev-8','h1-6','h2-4','h1-5','dev-4','h1-13',
+  'h3-2','h2-8','h1-2','dev-7','h1-1','h2-3','h1-10','dev-2',
+  'h3-4','h1-8','h2-5','h1-9','dev-5','h1-4','h2-9','h1-15',
+  'h3-3','dev-3','h1-7','h2-6','h1-16','h2-1'
 ];
 const photos = sequence.map(id => ['/gallery/' + id + '.webp', series[id.split('-')[0]]]);
 

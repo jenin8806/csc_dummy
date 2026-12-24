@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import workshop from '../assets/optimized/devsecops-workshop.webp';
-import competition from '../assets/optimized/hackverse-3.webp';
 import talk from '../assets/optimized/expert-lecture-careers.webp';
 
 const initiatives = [
@@ -13,7 +12,7 @@ const initiatives = [
   {
     title: 'Capture the Flag',
     description: 'Solve security puzzles with other students. Train for national competitions or try a CTF for the first time.',
-    image: competition
+    image: '/gallery/h3-4.webp'
   },
   {
     title: 'Guest talks',

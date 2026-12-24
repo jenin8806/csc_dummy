@@ -1,13 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 
 const columns = [
-  ['h1-3', 'dev-6', 'h2-7', 'h1-15'],
+  ['h1-3', 'dev-6', 'h2-7', 'h3-1'],
   ['dev-4', 'h1-12', 'h2-4', 'h1-1'],
-  ['h2-8', 'dev-8', 'h1-14', 'h1-6'],
-  ['h1-11', 'h2-2', 'dev-2', 'h1-5'],
-  ['dev-1', 'h1-10', 'h2-1', 'h1-2'],
+  ['h3-5', 'dev-8', 'h1-14', 'h1-6'],
+  ['h1-11', 'h2-2', 'dev-2', 'h3-4'],
+  ['dev-1', 'h3-2', 'h2-1', 'h1-2'],
   ['h1-9', 'h2-5', 'dev-3', 'h1-13'],
-  ['h2-3', 'h1-16', 'dev-7', 'h1-8']
+  ['h2-3', 'h3-3', 'dev-7', 'h1-8']
 ];
 
 export default function AboutHero({ children }) {

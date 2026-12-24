@@ -83,7 +83,7 @@ export default function EventGallery({ event }) {
               </button>
             ))}
           </div>
-        ) : <p>Event cover only. Photos from this episode are coming soon.</p>}
+        ) : null}
       </header>
       <div ref={grid} className="album-grid">
         {photos.map((photo, i) => (

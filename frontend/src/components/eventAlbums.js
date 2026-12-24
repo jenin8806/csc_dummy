@@ -1,5 +1,3 @@
-import episodeThree from '../assets/optimized/hackverse-3.webp';
-
 // Photo numbers correspond to the original event folders. Reserve their aspect
 // ratios before decoding so later rows stay put as the visitor scrolls.
 function album(prefix, groups, ratios) {
@@ -15,10 +13,12 @@ function album(prefix, groups, ratios) {
 export const pastEvents = [
   {
     id: 'hackverse-3', name: 'Hackverse 3', title: 'Hackverse Episode 3',
-    subtitle: 'The Next Frontier', image: episodeThree,
+    subtitle: 'The Next Frontier', image: '/gallery/h3-5-sm.webp',
     category: 'Flagship summit & CTF', participants: '420+ participants',
     description: 'The annual club summit featured malware analysis, hardware security demos, and a CTF competition.',
-    photos: [{ src: episodeThree, thumb: episodeThree, ratio: 1.5, category: 'Event cover', number: 1 }]
+    photos: album('h3', {
+      'OSINT challenge': [2, 5], 'In the lab': [1, 3, 4]
+    }, Array(5).fill(4 / 3))
   },
   {
     id: 'hackverse-2', name: 'Hackverse 2', title: 'Hackverse Episode 2',
