@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import AboutHero from './AboutHero';
 
 import './AboutSection.css';
 
@@ -55,22 +56,18 @@ export default function AboutSection() {
 
   return (
     <section className="about-section" id="about">
+      <AboutHero>
+        <header className="section-header">
+          <p className="club-year">Est. 2024–25</p>
+          <h1 className="section-title">About <span className="copper-text">CSC</span></h1>
+          <p className="club-statement">
+            {intro} <span className="club-mission">{mission}</span>
+            <span ref={shine} className="club-shine" aria-hidden="true" data-text={intro + ' ' + mission} />
+          </p>
+          <Link className="story-link" to="/team">Meet the team <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        </header>
+      </AboutHero>
       <div className="section-container">
-        <div className="about-intro">
-          <header className="section-header">
-            <p className="club-year">Est. 2024–25</p>
-            <h1 className="section-title">About <span className="copper-text">CSC</span></h1>
-            <p className="club-statement">
-              {intro} <span className="club-mission">{mission}</span>
-              <span ref={shine} className="club-shine" aria-hidden="true" data-text={intro + ' ' + mission} />
-            </p>
-            <Link className="story-link" to="/team">Meet the team <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          </header>
-          <figure>
-            <img src="/gallery/h1-12.webp" alt="CSC students gathered on stage at Hackverse" />
-            <figcaption>Hackverse &nbsp; / &nbsp; Episode 1</figcaption>
-          </figure>
-        </div>
         <section className="club-objectives">
           <h2>Our <span className="copper-text">objectives</span></h2>
           <ol>
