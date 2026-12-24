@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { GalleryHorizontal, LayoutGrid } from 'lucide-react';
+import { GalleryHorizontal, LayoutGrid, Linkedin } from 'lucide-react';
 import './TeamGallery.css';
 
 import dhruvPadhiyarImg from '../assets/optimized/dhruv-padhiyar.webp';
@@ -18,11 +18,20 @@ import krishaMalikImg from '../assets/optimized/krisha-malik.webp';
 import richaPatelImg from '../assets/optimized/richa-patel.webp';
 import krishaPopatImg from '../assets/optimized/krisha-popat.webp';
 
-function MemberCard({ member }) {
+function MemberCard({ member, copy = false }) {
   return (
     <div className="team-arch-card">
-      <div className="team-arch-frame">
-        <img src={member.image} alt="" className="team-arch-img" loading="eager" decoding="async" draggable={false} />
+      <div className="team-portrait">
+        <div className="team-arch-frame">
+          <img src={member.image} alt="" className="team-arch-img" loading="eager" decoding="async" draggable={false} />
+        </div>
+        {member.linkedin && (
+          <a className="team-linkedin" href={member.linkedin} target="_blank" rel="noopener noreferrer"
+            draggable={false} tabIndex={copy ? -1 : undefined}
+            aria-label={`View ${member.name} on LinkedIn (opens in a new tab)`}>
+            <Linkedin size={19} aria-hidden="true" />
+          </a>
+        )}
       </div>
       <div className="team-card-info">
         <h3 className="team-member-name">{member.name}</h3>
@@ -36,6 +45,7 @@ function TeamRow({ members, reverse = false, paused }) {
   const track = useRef(null);
   const motion = useRef(null);
   const drag = useRef(null);
+  const moved = useRef(false);
   const [dragging, setDragging] = useState(false);
   const duration = members.length * 9500;
 
@@ -57,26 +67,32 @@ function TeamRow({ members, reverse = false, paused }) {
 
   function startDrag(event) {
     if (!event.isPrimary || event.button !== 0) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    moved.current = false;
+    // Keep taps targeted at the link while still allowing drags from the badge.
+    const capture = event.target.closest('a') || event.currentTarget;
+    capture.setPointerCapture(event.pointerId);
     const width = track.current.firstElementChild.getBoundingClientRect().width;
-    drag.current = { x: event.clientX, time: motion.current.currentTime, width };
+    drag.current = { capture, x: event.clientX, time: motion.current.currentTime, width };
     setDragging(true);
   }
 
   function move(event) {
-    if (!drag.current || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    if (!drag.current?.capture.hasPointerCapture(event.pointerId)) return;
     const { x, time, width } = drag.current;
+    if (!moved.current && Math.abs(event.clientX - x) < 6) return;
+    moved.current = true;
     const offset = (x - event.clientX) * duration / width * (reverse ? -1 : 1);
     motion.current.currentTime = ((time + offset) % duration + duration) % duration;
   }
 
   return (
     <div className="team-row" onPointerDown={startDrag} onPointerMove={move}
+      onClickCapture={event => { if (moved.current && event.detail) event.preventDefault(); }}
       onLostPointerCapture={() => { drag.current = null; setDragging(false); }}>
       <div className="team-track" ref={track}>
         {[false, true].map(copy => (
           <div key={String(copy)} className="team-group" aria-hidden={copy}>
-            {members.map(member => <MemberCard key={member.id} member={member} />)}
+            {members.map(member => <MemberCard key={member.id} member={member} copy={copy} />)}
           </div>
         ))}
       </div>
@@ -107,36 +123,42 @@ export default function CouncilSection() {
   const members = [
     {
       id: 'dhruv-padhiyar',
+      linkedin: 'https://www.linkedin.com/in/dhruvpadhiyar/',
       name: 'Dhruv Padhiyar',
       role: 'President',
       image: dhruvPadhiyarImg
     },
     {
       id: 'dhruv-matariya',
+      linkedin: 'https://www.linkedin.com/in/dhruv-matariya-1966a6325/',
       name: 'Dhruv Matariya',
       role: 'Vice President',
       image: dhruvMatariyaImg
     },
     {
       id: 'misari-lakhani',
+      linkedin: 'https://www.linkedin.com/in/misari-lakhani-5ab51431b/',
       name: 'Misari Lakhani',
       role: 'General Secretary',
       image: misariLakhaniImg
     },
     {
       id: 'hiya-vashi',
+      linkedin: 'https://www.linkedin.com/in/hiya-vashi-47257636a/',
       name: 'Hiya Vashi',
       role: 'General Secretary',
       image: hiyaVashiImg
     },
     {
       id: 'ishan-wadhwa',
+      linkedin: 'https://www.linkedin.com/in/ishan-wadhwa-5670a8309/',
       name: 'Ishan Wadhwa',
       role: 'Managing Director',
       image: ishanWadhwaImg
     },
     {
       id: 'hrushiraj-patel',
+      linkedin: 'https://www.linkedin.com/in/hrushiraj-patel-182575322/',
       name: 'Hrushiraj Patel',
       role: 'Managing Director',
       image: hrushirajPatelImg
@@ -155,12 +177,14 @@ export default function CouncilSection() {
     },
     {
       id: 'jiya-patel',
+      linkedin: 'https://www.linkedin.com/in/jiya-patel-919497321/',
       name: 'Jiya Patel',
       role: 'Software Developer',
       image: jiyaPatelImg
     },
     {
       id: 'jenin-patel',
+      linkedin: 'https://www.linkedin.com/in/jenin-patel/',
       name: 'Jenin Patel',
       role: 'Software Developer',
       image: jeninPatelImg
