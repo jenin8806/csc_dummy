@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { GalleryHorizontal, LayoutGrid, Linkedin } from 'lucide-react';
+import GradientCarousel from './GradientCarousel';
 import './TeamGallery.css';
 
 import dhruvPadhiyarImg from '../assets/optimized/dhruv-padhiyar.webp';
@@ -18,7 +19,7 @@ import krishaMalikImg from '../assets/optimized/krisha-malik.webp';
 import richaPatelImg from '../assets/optimized/richa-patel.webp';
 import krishaPopatImg from '../assets/optimized/krisha-popat.webp';
 
-function MemberCard({ member, copy = false }) {
+function MemberCard({ member }) {
   return (
     <div className="team-arch-card">
       <div className="team-portrait">
@@ -27,7 +28,7 @@ function MemberCard({ member, copy = false }) {
         </div>
         {member.linkedin && (
           <a className="team-linkedin" href={member.linkedin} target="_blank" rel="noopener noreferrer"
-            draggable={false} tabIndex={copy ? -1 : undefined}
+            draggable={false}
             aria-label={`View ${member.name} on LinkedIn (opens in a new tab)`}>
             <Linkedin size={19} aria-hidden="true" />
           </a>
@@ -37,83 +38,6 @@ function MemberCard({ member, copy = false }) {
         <h3 className="team-member-name">{member.name}</h3>
         <div className="team-role-pill">{member.role}</div>
       </div>
-    </div>
-  );
-}
-
-function TeamRow({ members, reverse = false, paused }) {
-  const track = useRef(null);
-  const motion = useRef(null);
-  const drag = useRef(null);
-  const moved = useRef(false);
-  const [dragging, setDragging] = useState(false);
-  const duration = members.length * 9500;
-
-  useEffect(() => {
-    // Two equal groups make a half-track translation one seamless lap.
-    const frames = ['translateX(0%)', 'translateX(-50%)'];
-    const animation = track.current.animate(
-      { transform: reverse ? frames.reverse() : frames },
-      { duration, iterations: Infinity }
-    );
-    motion.current = animation;
-    return () => animation.cancel();
-  }, [duration, reverse]);
-
-  useEffect(() => {
-    if (paused || dragging) motion.current.pause();
-    else motion.current.play();
-  }, [paused, dragging]);
-
-  function startDrag(event) {
-    if (!event.isPrimary || event.button !== 0) return;
-    moved.current = false;
-    // Keep taps targeted at the link while still allowing drags from the badge.
-    const capture = event.target.closest('a') || event.currentTarget;
-    capture.setPointerCapture(event.pointerId);
-    const width = track.current.firstElementChild.getBoundingClientRect().width;
-    drag.current = { capture, x: event.clientX, time: motion.current.currentTime, width };
-    setDragging(true);
-  }
-
-  function move(event) {
-    if (!drag.current?.capture.hasPointerCapture(event.pointerId)) return;
-    const { x, time, width } = drag.current;
-    if (!moved.current && Math.abs(event.clientX - x) < 6) return;
-    moved.current = true;
-    const offset = (x - event.clientX) * duration / width * (reverse ? -1 : 1);
-    motion.current.currentTime = ((time + offset) % duration + duration) % duration;
-  }
-
-  return (
-    <div className="team-row" onPointerDown={startDrag} onPointerMove={move}
-      onClickCapture={event => { if (moved.current && event.detail) event.preventDefault(); }}
-      onLostPointerCapture={() => { drag.current = null; setDragging(false); }}>
-      <div className="team-track" ref={track}>
-        {[false, true].map(copy => (
-          <div key={String(copy)} className="team-group" aria-hidden={copy}>
-            {members.map(member => <MemberCard key={member.id} member={member} copy={copy} />)}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function TeamGallery({ members }) {
-  const gallery = useRef(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
-    observer.observe(gallery.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const middle = Math.ceil(members.length / 2);
-  return (
-    <div ref={gallery} className="team-gallery">
-      <TeamRow members={members.slice(0, middle)} paused={!visible} />
-      <TeamRow members={members.slice(middle)} paused={!visible} reverse />
     </div>
   );
 }
@@ -230,7 +154,7 @@ export default function CouncilSection() {
             <button type="button" aria-controls="team-members" aria-expanded={grid}
               onClick={() => setGrid(!grid)}>
               {grid ? <GalleryHorizontal size={17} /> : <LayoutGrid size={17} />}
-              {grid ? 'Back to gallery' : 'View All Members'}
+              {grid ? 'Back to carousel' : 'View All Members'}
             </button>
           </div>
         </header>
@@ -240,7 +164,7 @@ export default function CouncilSection() {
             <div className="team-cards-grid">
               {members.map(member => <MemberCard key={member.id} member={member} />)}
             </div>
-          ) : <TeamGallery members={members} />}
+          ) : <GradientCarousel members={members} />}
         </div>
       </div>
     </section>

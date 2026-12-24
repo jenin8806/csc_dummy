@@ -32,41 +32,6 @@
   border-color: currentColor;
 }
 
-.team-gallery {
-  display: grid;
-  gap: 12px;
-  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
-}
-
-.team-row {
-  min-width: 0;
-  overflow: hidden;
-  padding-block: 10px;
-  user-select: none;
-  touch-action: pan-y pinch-zoom;
-  cursor: grab;
-}
-
-.team-row:active { cursor: grabbing; }
-
-.team-track,
-.team-group {
-  display: flex;
-  width: max-content;
-}
-
-.team-group {
-  --gap: clamp(14px, 1.5vw, 22px);
-  gap: var(--gap);
-  padding-right: var(--gap);
-}
-
-.team-group .team-arch-card {
-  width: clamp(154px, 15vw, 196px);
-  text-align: center;
-  transition: transform .3s ease;
-}
-
 .team-portrait { position: relative; }
 
 .team-linkedin {
@@ -87,20 +52,4 @@
 .team-linkedin:hover, .team-linkedin:focus-visible {
   background: var(--accent-cyan);
   color: var(--bg-primary);
-}
-
-.team-group .team-linkedin { bottom: 0; right: 0; }
-
-.team-group .team-portrait {
-  width: 88%;
-  margin-inline: auto;
-}
-
-.team-group .team-arch-frame {
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .team-group .team-arch-card:hover { transform: scale(1.03); }
 }
