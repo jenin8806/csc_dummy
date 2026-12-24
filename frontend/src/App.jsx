@@ -12,6 +12,8 @@ import ClubOverview from './components/ClubOverview';
 import WhatWeDoSection from './components/WhatWeDoSection';
 import AboutSection from './components/AboutSection';
 import EventsSection from './components/EventsSection';
+import EventGallery from './components/EventGallery';
+import { pastEvents } from './components/eventAlbums';
 import Gallery from './components/Gallery';
 import CouncilSection from './components/CouncilSection';
 import AchievementsSection from './components/AchievementsSection';
@@ -113,6 +115,10 @@ export default function App() {
           <Route path="/achievements" element={<Navigate replace to="/#achievements" />} />
           <Route path="/faq" element={<Navigate replace to="/#faq" />} />
           <Route path="/events/past" element={<EventsSection activeTab="past" />} />
+          {pastEvents.map(event => (
+            <Route key={event.id} path={'/events/' + event.id + '/gallery'}
+              element={<EventGallery key={event.id} event={event} />} />
+          ))}
           <Route path="*" element={
             <section className="section-container missing-page">
               <h1 className="section-title">Page not found</h1>
